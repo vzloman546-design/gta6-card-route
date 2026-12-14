@@ -47,19 +47,8 @@
   refreshSaved();
   const found = p => saved[p.slug].has(p.id);
   const defaultView = [-50,-80,1300,1870];
-  const START_KEY='gta6-atlas-player-start-v1';
-  function loadStart() {
-    try {
-      const v=JSON.parse(localStorage.getItem(START_KEY)||'null');
-      if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)) return v;
-    } catch {}
-    return null;
-  }
-  function saveStart(value) {
-    try { if(value) localStorage.setItem(START_KEY,JSON.stringify(value));else localStorage.removeItem(START_KEY); } catch {}
-  }
-  let viewBox = defaultView.slice(), start = loadStart(), anchor = null, selected = null, route = [];
-  let pending = false, token = 0, workers = null, busyInput = null, show = 100, picking = false, noSave = false;
+  let viewBox = defaultView.slice(), anchor = null, selected = null, route = [];
+  let pending = false, token = 0, workers = null, busyInput = null, show = 100, noSave = false;
   const fmt = new Intl.NumberFormat('ru', {minimumFractionDigits:1, maximumFractionDigits:1});
   const svgPoint = svg.createSVGPoint(), loaded = new Map(), requests = new Set();
   window.CARD_TILES ||= {};
@@ -139,12 +128,12 @@
     for(const p of route) if(p!==selected) pin(p);
     if(selected && route.includes(selected)) pin(selected,true);
     layer.append(frag);
-    for(const [hit,p] of hits) hit.addEventListener('click',e=>{if(picking || performance.now()<noClickUntil)return; e.stopPropagation(); select(p);});
+    for(const [hit,p] of hits) hit.addEventListener('click',e=>{if(performance.now()<noClickUntil)return; e.stopPropagation(); select(p);});
     if(anchor) {
       const sx=(anchor[0]+9500)/10,sy=(8700-anchor[1])/10;
       graphic('circle',{cx:sx,cy:sy,r:7*px,fill:'#152126',stroke:'#71e2ce','stroke-width':2*px,'pointer-events':'none'},origin);
       graphic('circle',{cx:sx,cy:sy,r:2.4*px,fill:'#71e2ce','pointer-events':'none'},origin);
-      graphic('title',{},origin).textContent=start?'Твой старт':'Старт маршрута';
+      graphic('title',{},origin).textContent='Старт маршрута';
     }
   }
   function paintPath() {
@@ -167,10 +156,9 @@
     const progress=el('progress');
     progress.max=points.length;progress.value=got;
     const status=el('status');
-    if(picking) status.textContent='Нажми на карте там, где ты сейчас. Esc отменяет выбор.';
-    else if(pending) status.textContent='Строю маршрут…';
+    if(pending) status.textContent='Строю маршрут…';
     else if(!route.length) status.textContent='Все точки с текущими настройками уже отмечены.';
-    else status.textContent=route.length+' · '+fmt.format(totalMeters()/1000)+' км по прямой · '+(start?'твой старт':'автостарт');
+    else status.textContent=route.length+' · '+fmt.format(totalMeters()/1000)+' км по прямой';
     if(noSave) status.textContent+=' · Отметки не сохраняются в этом браузере.';
   }
   function paintList() {
@@ -229,7 +217,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-23');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-25');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
@@ -276,7 +264,7 @@
   function rebuild() {
     refreshSaved(); const id=++token;
     const candidates=points.filter(p=>!found(p) && (el('water').checked || !p.underwater));
-    const from=start || (candidates.length?[candidates[0].x,candidates[0].y]:null);
+    const from=candidates.length?[candidates[0].x,candidates[0].y]:null;
     if(!from || !candidates.length){busyInput=null;pending=false;anchor=from;route=[];selected=null;paint();return;}
     const msg={token:id,points:candidates.map(p=>[p.x,p.y]),start:from};
     busyInput={msg,candidates};pending=true;anchor=from;route=[];selected=null;show=100;paint();
@@ -289,16 +277,6 @@
       workers.postMessage(msg);
     } catch {window.setTimeout(()=>receive(fallback(msg)),0);}
   }
-  const pick=el('pick'), initialPick=pick.textContent;
-  function setPicking(state) {
-    picking=state;
-    svg.classList.toggle('global-picking',state); svg.style.cursor=state?'crosshair':'';
-    pick.setAttribute('aria-pressed',String(state));
-    pick.textContent=state?'Отменить выбор':start?'Изменить старт':initialPick;
-    paintStatus();
-  }
-  pick.addEventListener('click',()=>setPicking(!picking));
-  el('reset').addEventListener('click',()=>{start=null;saveStart(null);setPicking(false);rebuild();});
   const WATER_KEY='gta6-atlas-include-water-v1';
   try{el('water').checked=localStorage.getItem(WATER_KEY)!=='0';}catch{}
   el('water').addEventListener('change',()=>{
@@ -309,9 +287,17 @@
   el('plus').addEventListener('click',()=>zoom(.75));
   el('minus').addEventListener('click',()=>zoom(1/.75));
   el('overview').addEventListener('click',()=>setView(defaultView.slice()));
-  window.addEventListener('keydown',e=>{if(e.key==='Escape' && picking)setPicking(false);});
-  window.addEventListener('storage',e=>{if(e.key===START_KEY||e.key===null){start=loadStart();setPicking(false);rebuild();}else if(Object.values(sets).some(s=>s.key===e.key))rebuild();});
-  window.addEventListener('pageshow',e=>{if(e.persisted){start=loadStart();setPicking(false);rebuild();}});
+  window.addEventListener('storage',e=>{
+    if(e.key===WATER_KEY || e.key===null) {
+      try{el('water').checked=localStorage.getItem(WATER_KEY)!=='0';}catch{}
+      rebuild();
+    } else if(Object.values(sets).some(s=>s.key===e.key)) rebuild();
+  });
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted)return;
+    try{el('water').checked=localStorage.getItem(WATER_KEY)!=='0';}catch{}
+    rebuild();
+  });
   svg.style.touchAction='none';
   svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.18:.85,fromScreen(e.clientX,e.clientY));},{passive:false});
   let drag=null,noClickUntil=0;
@@ -332,15 +318,7 @@
     drag=null;
   }
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-  svg.addEventListener('click',e=>{
-    if(!picking||performance.now()<noClickUntil)return;
-    const at=fromScreen(e.clientX,e.clientY);if(!at)return;
-    const spot=[Math.round(at[0]*10-9500),Math.round(8700-at[1]*10)];
-    if(spot[0]<-10000||spot[0]>3000||spot[1]<-10000||spot[1]>11000){el('status').textContent='Выбери старт внутри карты.';return;}
-    start=spot;saveStart(start);setPicking(false);rebuild();
-  });
   window.addEventListener('resize',()=>{tiles();paintPins();});
   setView(defaultView.slice());
-  setPicking(false);
   rebuild();
 })();
