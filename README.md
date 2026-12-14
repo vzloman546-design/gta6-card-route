@@ -1,6 +1,6 @@
 # Атлас коллекционных предметов GTA VI
 
-[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункты книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html) · [Сокровища Кентона](https://vzloman546-design.github.io/gta6-card-route/kenton.html)
+[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункты книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html) · [Сокровища Кентона](https://vzloman546-design.github.io/gta6-card-route/kenton.html) · [Подводные тайны](https://vzloman546-design.github.io/gta6-card-route/underwater.html)
 
 Интерактивный маршрут по 480 карточкам в прежнем порядке. Можно искать по номеру (например, #14), названию, району и набору, фильтровать наборы, перейти к следующей несобранной карточке и отправить ссылку на выбранную. Линия на карте не заменяет навигатор игры: отрезки рассчитаны по прямой. Маршрут и фотографии сохранены.
 
@@ -33,6 +33,10 @@
 Прямая линия показывает порядок точек, а не траекторию подъезда или погружения. Прогресс хранится отдельно от остальных коллекций.
 
 Авторы скриншотов по данным GTABase: anghelo0525, Gui010, Mimile, NeffOG, Nick Antipin, Omar Arzoun, Sebastian Małek.
+
+## Подводные тайны
+
+33 отдельных места по [GTABase](https://www.gtabase.com/gta-6/map/?feature=underwater) и [прохождению PowerPyx](https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/). Отметки открытий хранятся отдельно от сокровищ Кентона. Примерные игровые глубины (21 мест) сверены с [Leonida Hub](https://leonidahub.org/en/news/all-33-underwater-discoveries-in-gta-6-where-each-one-is-how-deep-and-how-to-get-there); они не указаны для объектов без числа в источнике. Линии показывают порядок по прямой, а не траекторию лодки или погружения. Авторы фото по метаданным GTABase: Akkihico, Balico, Callum Edwards, grid, Handré Rique, Joshua Goss, Josué González, Liam Cassilly, Mer, NeffOG, NOah FLynn, Paul Jurgensen, Sandro Hanel, Sebastian Małek, Southman, theonlydroid, Zackyy.
 
 ## Прогресс
 
