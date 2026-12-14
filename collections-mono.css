@@ -68,3 +68,14 @@ html:has(#collection-drawer[open]) #collection-toggle{visibility:hidden}
 .collection-edge-tab:focus-visible,
 #collection-drawer .collection-close:focus-visible,
 #collection-drawer nav a:focus-visible{outline-color:#dddde1}
+
+/* Each count aligns to the same right edge without squeezing the icon. */
+#collection-drawer nav a > span:not(.collection-count){ flex:1 1 auto; min-width:0; overflow-wrap:break-word }
+#collection-drawer nav .collection-count{
+  flex:0 0 auto; margin-inline-start:auto; white-space:nowrap; text-align:end;
+  font-size:12px; font-weight:550; color:#b5b5bc; font-variant-numeric:tabular-nums;
+}
+@media (max-width:380px){
+  #collection-drawer nav a{gap:8px}
+  #collection-drawer nav .collection-count{font-size:11px}
+}
