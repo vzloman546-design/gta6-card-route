@@ -1,0 +1,25 @@
+.hero .collection-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.collection-toggle{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 10px;flex-shrink:0;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;line-height:1.15;touch-action:manipulation}
+.collection-toggle svg,.collection-close svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.collection-toggle:hover,.collection-close:hover{background:#282e39}
+#collection-drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;width:min(350px,calc(100vw - 24px));max-width:none;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--surface);border:0;border-right:1px solid var(--line);box-shadow:0 12px 40px #0007;transform:translateX(-104%);transition:transform 200ms ease}
+#collection-drawer.is-open{transform:translateX(0)}
+#collection-drawer::backdrop{background:rgb(8 11 17 / 0);transition:background-color 200ms ease}
+#collection-drawer.is-open::backdrop{background:rgb(8 11 17 / .57)}
+.collection-drawer-inner{padding: max(16px,env(safe-area-inset-top)) 13px max(16px,env(safe-area-inset-bottom))}
+.collection-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 12px;margin:0 0 7px;border-bottom:1px solid var(--line)}
+.collection-drawer-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.collection-close{display:grid;place-items:center;min-width:42px;min-height:42px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);touch-action:manipulation}
+#collection-drawer nav{display:grid;gap:4px}
+#collection-drawer nav a{display:flex;align-items:center;gap:11px;min-height:46px;padding:8px 11px;color:var(--ink);border:1px solid transparent;border-radius:11px;font-size:14px;font-weight:600;line-height:1.25;text-decoration:none}
+#collection-drawer nav a:hover{background:#282e39}
+#collection-drawer nav a[aria-current="page"]{background:#263545;color:#e3efff;border-color:#3a526a}
+#collection-drawer nav img{width:21px;height:21px;object-fit:contain;flex:0 0 21px}
+.collection-toggle:focus-visible,.collection-close:focus-visible,#collection-drawer a:focus-visible{outline:2px solid #8bc4ff;outline-offset:2px}
+html:has(#collection-drawer[open]){overflow:hidden}
+@media (max-width:620px){
+ .hero .collection-heading{align-items:flex-start;flex-direction:column;gap:8px}
+ .collection-toggle{min-height:36px}
+}
+@media (pointer:coarse){.collection-toggle,.collection-close{min-height:44px}}
+@media (prefers-reduced-motion:reduce){#collection-drawer,#collection-drawer::backdrop{transition:none}}

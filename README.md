@@ -1,6 +1,6 @@
 # Атлас коллекционных предметов GTA VI
 
-[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункт книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html)
+[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункты книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html)
 
 Интерактивный маршрут по 480 карточкам в прежнем порядке. Можно искать по номеру (например, #14), названию, району и набору, фильтровать наборы, перейти к следующей несобранной карточке и отправить ссылку на выбранную. Линия на карте не заменяет навигатор игры: отрезки рассчитаны по прямой. Маршрут и фотографии сохранены.
 
@@ -20,9 +20,11 @@
 
 58 отдельных мест для обычных изданий и 45 мест в отдельной вкладке журналов стиля по картам GTABase: [книги и журналы](https://www.gtabase.com/gta-6/map/?feature=magazine), [комиксы](https://www.gtabase.com/gta-6/map/?feature=comics) и [журналы стиля](https://www.gtabase.com/gta-6/map/?feature=style-magazine). Это места, не число уникальных названий. Ratface выделен в фильтр комиксов; журналы стиля сканируются отдельно через WAiNK. Пункты книгообмена вынесены в отдельную вкладку. Два маршрута и два отдельных набора отметок.
 
-## Пункт книгообмена
+## Пункты книгообмена
 
 Все семь точек по [карте GTABase](https://www.gtabase.com/gta-6/map/?feature=book-swap) и [ориентирам Leonida Field Guide](https://leonidatrails.com/book-swaps). Маршрут 20,4 км по прямой без возврата. Прогресс хранится отдельно. Авторы фото по метаданным GTABase: Anna Lee, Conner Shaner, Dawid Porwoł, s4ulo, The Shershah.
+
+Меню маршрутов открывается кнопкой «Коллекции» в левом верхнем углу.
 
 ## Прогресс
 
