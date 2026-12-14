@@ -55,7 +55,7 @@
   const PLAN_PREFIX='gta6-atlas-global-route-v1:';
   const routeKey=()=>PLAN_PREFIX+(atlasProgress.scope?.() || 'guest');
   function filterSignature(){
-    const water=includeWater?'all':'land';
+    const water=onlyAquatic?'aquatic':includeWater?'all':'land';
     return water+':'+[...excluded].sort().join(',');
   }
   function rememberPlan(){
@@ -262,7 +262,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-39');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-40');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
@@ -320,7 +320,7 @@
     if(key!==planKey){plan=null;for(const slug of Object.keys(memory)) delete memory[slug];}
     planKey=key;
     refreshSaved();
-    const eligible=points.filter(p=>!excluded.has(p.slug) && (includeWater || (!p.underwater && p.slug!=='fishing')));
+    const eligible=points.filter(p=>!excluded.has(p.slug) && (onlyAquatic ? isAquatic(p) : includeWater || !isAquatic(p)));
     eligibleCount=eligible.length;
     if(!force){
       const cached=plan?.filter===signature?plan:loadPlan(key,signature);
@@ -394,16 +394,32 @@
     if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)filter.close();
   });
   const WATER_KEY='gta6-atlas-include-water-v1';
-  const includeToggle=el('water');
-  let includeWater=true;
+  const AQUATIC_ONLY_KEY='gta6-atlas-only-aquatic-v1';
+  const includeToggle=el('water'), onlyToggle=el('only-water');
+  const isAquatic=p=>p.underwater || p.slug==='fishing';
+  let includeWater=true, onlyAquatic=false;
+  function paintWaterToggles(){
+    includeToggle.checked=onlyAquatic || includeWater;
+    includeToggle.disabled=onlyAquatic;
+    onlyToggle.checked=onlyAquatic;
+  }
   function loadWaterPrefs() {
-    try{includeWater=localStorage.getItem(WATER_KEY)!=='0';}catch{}
-    includeToggle.checked=includeWater;
+    try {
+      includeWater=localStorage.getItem(WATER_KEY)!=='0';
+      onlyAquatic=localStorage.getItem(AQUATIC_ONLY_KEY)==='1';
+    } catch {}
+    paintWaterToggles();
   }
   loadWaterPrefs();
   includeToggle.addEventListener('change',()=>{
     includeWater=includeToggle.checked;
     try{localStorage.setItem(WATER_KEY,includeWater?'1':'0');}catch{}
+    rebuild(true);
+  });
+  onlyToggle.addEventListener('change',()=>{
+    onlyAquatic=onlyToggle.checked;
+    try{localStorage.setItem(AQUATIC_ONLY_KEY,onlyAquatic?'1':'0');}catch{}
+    paintWaterToggles();
     rebuild(true);
   });
   el('query').addEventListener('input',()=>{show=100;paintList();});
@@ -412,7 +428,7 @@
   el('overview').addEventListener('click',()=>camera.to(defaultView.slice()));
   window.addEventListener('storage',e=>{
     if(e.key===SECTION_KEY || e.key===null) loadFilter();
-    if(e.key===WATER_KEY || e.key===null) {
+    if(e.key===WATER_KEY || e.key===AQUATIC_ONLY_KEY || e.key===null) {
       loadWaterPrefs();
       rebuild();
     } else if(e.key===SECTION_KEY || Object.values(sets).some(s=>s.key===e.key)) rebuild();
