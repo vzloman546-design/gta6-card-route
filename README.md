@@ -1,12 +1,20 @@
-# Атлас карточек GTA VI
+# Атлас коллекционных предметов GTA VI
 
-[Карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html)
+[Карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Метеориты](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Часы](https://vzloman546-design.github.io/gta6-card-route/watches.html)
 
 Интерактивный маршрут по 480 карточкам в прежнем порядке. Можно искать по номеру (например, #14), названию, району и набору, фильтровать наборы, перейти к следующей несобранной карточке и отправить ссылку на выбранную. Линия на карте не заменяет навигатор игры: отрезки рассчитаны по прямой. Маршрут и фотографии сохранены.
 
 ## Фламинго
      
 Показаны все 125 фламинго: 118 точек по [карте GTABase](https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos), семь соседних позиций отмечены примерно по [GTA6Direct](https://gta6direct.com/shared/collectibles/cocaine-flamingos) и сверены с [PowerPyx](https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/). У приблизительных точек фото показывает соседний ориентир, а не саму фигурку. Длина маршрута по подтверждённым координатам — 81,4 км по прямой, без возврата к началу; это не автомобильный маршрут. Порядок вычислен как кратчайший открытый путь по подтверждённым координатам. Фотографии загружаются группами, как и для карточек.
+
+## Метеориты и часы
+
+- **Метеориты**: 329 точек по [карте GTABase](https://www.gtabase.com/gta-6/map/?feature=meteorite), маршрут 112,8 км по прямой. Фото показываются там, где есть снимки этих мест.
+  Некоторые метки описывают несколько близко расположенных фрагментов; трекер отмечает места. Подводные точки отмечены там, где это указано в описании.
+- **Редкие часы**: 34 точек по [карте GTABase](https://www.gtabase.com/gta-6/map/?feature=luxury-watch), маршрут 39,1 км по прямой. Фото показываются там, где есть снимки этих мест.
+
+Прогресс, резервные копии и ссылки на выбранные точки у каждой коллекции отдельные. Для северных точек с метеоритами добавлена отдельная полоса той же картографической подложки.
 
 ## Прогресс
 
@@ -21,3 +29,7 @@
 Данные и снимки: GTABase и авторы кадров, указанные в данных карты. Снимки уменьшены до размера подсказки; кадр Beverly (Gold) предоставлен пользователем. Подложка: GTADB.ORG и участники, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); перекодирована в WebP и дополнена маршрутом. Неофициальный фан-проект.
 
 Авторы скриншотов в наборе фламинго (по метаданным GTABase): Alba Collado, Alex, Astro101, azzun_flames, Brandify, C F, Catoi Florin, Clyde, Conner Shaner, Corentin SCORDATO, cr_gby, Dan, Danny, DeeDoubleU, Desig, DJS, Dmitri, Dre Slay, druvelx, Dylan Was Here, Ed, Edvin Javier Mazariegos Hernández, Eravi, FaZe InToX, Gazz Heron, George, greedentstripes, hawky420_, HomieVercetti, Isabella Hornback, jaKKaj, Jesse Roberson, Joe Allen Tattershall (Tat), Joel Alfonso, john richardson, Jono InGame, kajpuuu, Keeru, Keybobs, Kristoffer Hansen, Krisztian Tabori, LaziFox, Leuxx, Luka, lxdyylife, MemeHub, MrWonanother, Nathan B, Nico Wilke, Nikki, NotMart, Ocum Ayam, orestes fernandez, Rafa Loera, repaet, RhetoricalGambit, Ryan, Rémy Brion, Shenz, siul, SKTZIT MUSIC, sparky_clarke6243, squareheaddude, Steve, Tarun, Theo, Tommy O’Riordan, u been bagged, withvision, Yurr, Zob, 枫镜花.
+
+Авторы скриншотов для метеоритов (по метаданным GTABase): 555rfgy, _cormeister_, AlB, Alexandr, Altares, Andi, Andreas Neuer (heimkino_cc), Arthur Fleck, Arturo Rojas, aurel, Avi Wesley, Avrixo, Azplox, B1G TA1GER, Bellinda, bigbluemuffin., Blake McGuire, Bobby, Borys, Brianna Aurelia, Brittany, Bryan, burrithoezz, Carter, Cauan Eduardo, Cellhoun, Chito, Christopher Burz (Burzzz30), Conner Shaner, Cooper McKean, Corentin, cosnegamer, dailuv1357, Dale W, Dan, Dash Lukky, Davi Trentini, David Farid, David Pires, De Lalande, Dea Study, Der Alexander, Desig, DEUS É BOM, DiscoBobulated, DJIAnG, Dmitri, Dmitriy, enyi0, exclusive (UA), Fr1s3r, Gabe, Gabriel, Gary Anderson, George, Glenn, Grains 21, Grzegorz Jeczen, Handré Rique, Harry Broadbelt, haumana ROCKA, hookertaco, HQv2, Imagin air (hellspin drift), Isabella Hornback, It It, Jakobe M, jano04_, JasonandLucie, Jasson Rodríguez, Jose V, JuanMa Valiño, Juegos jime Juegos, Kai, karolanelc, Kaylan King, kennyevans86, Kerwan Tremoureux, Kevin Upton, leftboy., Liam Cassilly, Lint, Lolo, Lonesurvivor117, Mantis, Marin Cojocaru, Marv, mateus, Matheus Volochen, Mathis, MissSnowWhite, MoisesGamerPro, monsieurcroa, MrKraken, myhill23, Natthan sousa, Nechest _, NeffOG, neo_7476, Ney Santos, nonaturalintellect, Omar Arzoun, Oof, partyclouds, Pasbex cx, Paul, Paul Jurgensen, Philipp_23, plume.patatouille.qc, Quentin Lapoirie, RECAY, RhetoricalGambit, Rogato R, Ronaldo Silva, Ryan Harrison, Sacha, Sam, Sean, Sean Maull (Panda), Seasoan Kirito, Sebastian Moreno, Sebastian Romero, shmant716, SiniSTER, Stratos Tr, summmerset, T0XiCxW33D, TDK ViruZ, Thomas Signorelli, TobiWanKenobi, Tom, travelerz, Travis, u been bagged, Von Klutch (xVonKlutch), wilderkeks, Wilson Costa, xMothx, ZappaJones (Chris), ZLUDLTA, ムクホーク.
+
+Авторы скриншотов для часов (по метаданным GTABase): BigVercetti, Blake McGuire, CHILY_ ON-TOP, Christian Druan, Conner Shaner, Dan, der.vossi, Do okie (Stormvoik), Dylan, envisions, Enz0nes, Jqy, Kevin, Keybobs, Konrad, MemeHub, Mike_Mezzane, miles deville, PolitePole, repaet, RGC, RhetoricalGambit, Tarun, TFSLysander.

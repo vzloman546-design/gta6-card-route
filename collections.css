@@ -7,3 +7,7 @@
 @media(hover:hover){.collections>a:not([aria-current]):hover{background:#292930;color:var(--ink,#f4f4f7);text-decoration:none}}
 @media(pointer:coarse){.collections>a{min-height:40px}}
 @media(max-width:550px){.hero:has(.collections){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:10px;row-gap:0}.hero:has(.collections)>div:first-child{display:contents}.hero:has(.collections) .collections{grid-column:1/-1;justify-self:start;margin-bottom:10px}.hero:has(.collections) h1{grid-column:1/-1;overflow-wrap:anywhere}.hero:has(.collections) .route-caption{grid-column:1;margin-top:8px}.hero:has(.collections) .progressbox{grid-column:2;grid-row:3;align-self:end}}
+
+/* Four real links keep collections shareable and keyboard-accessible. */
+.collections{display:inline-flex;flex-wrap:wrap}
+@media(max-width:550px){.hero:has(.collections) .collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%}.collections>a{min-width:0;justify-content:flex-start;padding-inline:10px}.hero:has(.collections)>h1{min-width:0}}
