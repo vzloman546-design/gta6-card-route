@@ -24,3 +24,21 @@
 .global-photo{max-height:190px;max-width:100%;object-fit:contain;background:#12151a;border-radius:8px;display:block;margin:7px auto}
 .atlas-global .mapbuttons{position:absolute;right:13px;top:13px;display:grid;gap:6px}
 .atlas-global .mapbuttons button{background:#15222f;color:#fff;border:1px solid #4f657c;border-radius:10px;width:38px;height:38px;font-size:20px}
+
+#global-filter-open{justify-self:start;min-height:34px;text-align:left}
+.global-filter{box-sizing:border-box;width:min(610px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 26px);padding:0;border:1px solid var(--line,#464b54);border-radius:16px;background:var(--surface,#22252b);color:var(--ink,#f4f4f5);overflow:hidden;box-shadow:0 20px 70px #0009}
+.global-filter[open]{display:flex;flex-direction:column}
+.global-filter::backdrop{background:#0b0c11af}
+.global-filter header,.global-filter footer{padding:13px 15px}
+.global-filter h2{margin:0;font-size:19px;letter-spacing:-.02em}
+.global-filter p{margin:4px 0 11px;color:#b9c3cf;font-size:13px}
+.global-filter footer{border-top:1px solid var(--line,#464b54);justify-content:flex-end}
+.global-filter-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.global-filter-actions .btn{min-height:34px}
+.global-filter-options{border-top:1px solid var(--line,#464b54);min-height:0;overflow:auto;overscroll-behavior:contain;padding:7px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+.global-filter-option{display:grid;grid-template-columns:17px 18px minmax(0,1fr);align-items:center;gap:7px;padding:5px 6px;min-height:37px;box-sizing:border-box;font-size:13px;line-height:1.15;cursor:pointer;border-radius:8px}
+.global-filter-option img{object-fit:contain}
+.global-filter-option input{width:16px;height:16px;margin:0;accent-color:#70d9bf;cursor:pointer}
+.global-filter-option:hover,.global-filter-option:focus-within{background:#ffffff0b}
+@media (max-width:470px){.global-filter-options{grid-template-columns:1fr}}
+@media (max-height:425px){.global-filter header,.global-filter footer{padding-block:8px}}

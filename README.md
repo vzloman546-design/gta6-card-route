@@ -100,3 +100,12 @@
 ### Значки меню
 
 Значки стрит-арта Ahol, золотых дублонов, сокровищ Кентона, жёлтых ящиков и контейнеров SCOOP взяты из [GTA6 MAP.IO](https://gta6map.io/ru). Маршруты и данные коллекций при этом не менялись.
+
+## Активности и общий маршрут
+
+- **Трамплины**: 130 отметок. [Координаты и снимки](https://www.gtabase.com/gta-6/map/?feature=stunt-jumps); авторы кадров: Anthony Delisle, Ater, Conner Gordon, Conner Shaner, Denis Iftime, Dylan Was Here, Dyon Carlos, Kevin, Kevin George, Lorenz.BTN, Luca Fabbri, Martin, Max, Mike_Mezzane, Mimile, Nico Wilke, Oskar Gontarek, Parasocial Janitor, Paul Hernandez, Rehtschraibfeler, RhetoricalGambit, Rohano, Smallo, Yurii Rybin, cufaliana, etalive, flumpp., johnny, monsieurcroa, skyet, theonlydroid, withvision, علي العوفي.
+- **Баскетбольные кольца**: 100 отметок. [Координаты и снимки](https://www.gtabase.com/gta-6/map/?feature=basketball); авторы кадров: Binghampton, Blake McGuire, ColdBrewWolf, Conner Shaner, Death Isaacs, Ed, Keybobs, LORRAN OLIVEIRA, Martin S, NotMart, Rick Campbell, Rohano, Sepehr Ahmadzadeh, Tiago Silva, Tim Cooper, Walter Youtube, YoItzCobruh, _Tipi, datruth29, dreamsgaming, druvelx, johnny, k59268663, repaet, scabu, thedarklucky, wildmudkip.
+- **Медитации**: 11 отметок. [Координаты и снимки](https://www.gtabase.com/gta-6/map/?feature=meditation); авторы кадров: Anthony Martinez, Brice HASSED, Cem, Conner Shaner, Daniel Pieper, MedizinPumPer, cyn1calsphere, genavee21, soundcod9170_43971.
+- [Иконки активностей на GTA6Map.io](https://gta6map.io/ru); игровые изображения принадлежат их правообладателям.
+- Медитации: две взаимоисключающие вводные метки (дом Джейсона и запасная), остальные как в [игровом чек-листе PowerPyx](https://www.powerpyx.com/gta-6-all-meditation-spot-locations/). Отметки карты считаются по местам, не по сессиям.
+- Настройки разделов сохраняются в браузере. Они не удаляют отметки и не меняют отдельные маршруты.

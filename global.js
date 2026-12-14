@@ -147,6 +147,7 @@
     for(const p of route){total+=Math.hypot(p.x-x,p.y-y);x=p.x;y=p.y;}
     return total;
   }
+  let eligibleCount=0;
   function paintStatus() {
     let got=0;
     for(const s of Object.values(saved)) got+=s.size;
@@ -155,7 +156,10 @@
     progress.max=points.length;progress.value=got;
     const status=el('status');
     if(pending) status.textContent='Строю маршрут…';
-    else if(!route.length) status.textContent=onlyWater?'Все подводные точки уже отмечены.':'Все точки с текущими настройками уже отмечены.';
+    else if(!route.length) status.textContent=excluded.size===sectionSlugs.length
+      ? 'Выбери хотя бы один раздел маршрута.'
+      : !eligibleCount ? 'Нет точек с текущими фильтрами.'
+      : 'Все точки с текущими настройками уже отмечены.';
     else status.textContent=route.length+' · '+fmt.format(totalMeters()/1000)+' км по прямой';
     if(noSave) status.textContent+=' · Отметки не сохраняются в этом браузере.';
   }
@@ -173,7 +177,7 @@
       row.append(label);frag.append(row);
     }
     if(match>show) frag.append(button('Показать ещё',()=>{show+=100;paintList();},'btn global-more'));
-    if(!match) frag.append(html('p',pending?'Подбираю маршрут…':q?'Ничего не найдено.':'Нет оставшихся точек.','global-empty'));
+    if(!match) frag.append(html('p',pending?'Подбираю маршрут…':q?'Ничего не найдено.':excluded.size===sectionSlugs.length?'Открой «Разделы маршрута» и поставь галочки.':'Нет оставшихся точек.','global-empty'));
     target.replaceChildren(frag);
   }
   const photoRequests = new Map(), trustedLocal=/^(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+$/i;
@@ -215,7 +219,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-32');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-33');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
@@ -261,7 +265,9 @@
   }
   function rebuild() {
     refreshSaved(); const id=++token;
-    const candidates=points.filter(p=>!found(p) && (onlyWater ? p.underwater : includeWater || !p.underwater));
+    const eligible=points.filter(p=>!excluded.has(p.slug) && (onlyWater ? p.underwater : includeWater || !p.underwater));
+    eligibleCount=eligible.length;
+    const candidates=eligible.filter(p=>!found(p));
     const from=candidates.length?[candidates[0].x,candidates[0].y]:null;
     if(!from || !candidates.length){busyInput=null;pending=false;anchor=from;route=[];selected=null;paint();return;}
     const msg={token:id,points:candidates.map(p=>[p.x,p.y]),start:from};
@@ -275,6 +281,51 @@
       workers.postMessage(msg);
     } catch {window.setTimeout(()=>receive(fallback(msg)),0);}
   }
+  const SECTION_KEY='gta6-atlas-excluded-sections-v1';
+  const filter=el('filter'), filterOpen=el('filter-open'), filterOptions=el('filter-options');
+  const sectionSlugs=[...document.querySelectorAll('#collection-drawer nav [data-collection]')]
+    .map(a=>a.dataset.collection).filter(slug=>sets[slug] && allowed[slug]);
+  const checkboxes=new Map();
+  let excluded=new Set();
+  for(const slug of sectionSlugs){
+    const option=html('label',null,'global-filter-option'), check=html('input');
+    const icon=html('img');icon.src=sets[slug].icon;icon.alt='';icon.width=18;icon.height=18;
+    check.type='checkbox';check.name='section';check.value=slug;
+    option.append(check,icon,html('span',sets[slug].title));
+    filterOptions.append(option);checkboxes.set(slug,check);
+  }
+  function paintFilterButton(){
+    filterOpen.textContent='Разделы маршрута · '+(sectionSlugs.length-excluded.size)+' из '+sectionSlugs.length;
+  }
+  function loadFilter(){
+    try{
+      const data=JSON.parse(localStorage.getItem(SECTION_KEY)||'[]');
+      excluded=new Set(Array.isArray(data)?data.filter(k=>checkboxes.has(k)):[]);
+    }catch{excluded=new Set();}
+    paintFilterButton();
+  }
+  loadFilter();
+  filterOpen.addEventListener('click',()=>{
+    for(const [slug,check] of checkboxes)check.checked=!excluded.has(slug);
+    filter.showModal();
+  });
+  el('filter-all').addEventListener('click',()=>{for(const check of checkboxes.values())check.checked=true;});
+  el('filter-none').addEventListener('click',()=>{for(const check of checkboxes.values())check.checked=false;});
+  el('filter-cancel').addEventListener('click',()=>filter.close());
+  el('filter-apply').addEventListener('click',()=>{
+    const next=new Set([...checkboxes].filter(([,check])=>!check.checked).map(([slug])=>slug));
+    filter.close();
+    if(next.size===excluded.size && [...next].every(slug=>excluded.has(slug)))return;
+    excluded=next;
+    try{localStorage.setItem(SECTION_KEY,JSON.stringify([...excluded]));}catch{}
+    paintFilterButton();
+    rebuild();
+  });
+  filter.addEventListener('click',event=>{
+    if(event.target!==filter)return;
+    const rect=filter.getBoundingClientRect();
+    if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)filter.close();
+  });
   const WATER_KEY='gta6-atlas-include-water-v1';
   const ONLY_WATER_KEY='gta6-atlas-only-water-v1';
   const includeToggle=el('water'), onlyToggle=el('only-water');
@@ -308,13 +359,15 @@
   el('minus').addEventListener('click',()=>zoom(1/.75));
   el('overview').addEventListener('click',()=>camera.to(defaultView.slice()));
   window.addEventListener('storage',e=>{
+    if(e.key===SECTION_KEY || e.key===null) loadFilter();
     if(e.key===WATER_KEY || e.key===ONLY_WATER_KEY || e.key===null) {
       loadWaterPrefs();
       rebuild();
-    } else if(Object.values(sets).some(s=>s.key===e.key)) rebuild();
+    } else if(e.key===SECTION_KEY || Object.values(sets).some(s=>s.key===e.key)) rebuild();
   });
   window.addEventListener('pageshow',e=>{
     if(!e.persisted)return;
+    loadFilter();
     loadWaterPrefs();
     rebuild();
   });
