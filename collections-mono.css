@@ -160,3 +160,39 @@ html:has(#collection-drawer[open]) #collection-toggle{visibility:hidden}
  #collection-drawer nav img{width:13px;height:13px;grid-row:2;grid-column:1}
  #collection-drawer nav .collection-count{grid-row:2;font-size:10px}
 }
+
+
+/* Separate collections and activities without putting settings in the drawer. */
+.collection-group-stack{display:grid;gap:6px}
+.collection-group{min-width:0}
+.collection-group summary{
+ list-style:none;display:flex;align-items:center;gap:9px;min-height:36px;padding:4px 9px;
+ border:1px solid var(--line);border-radius:8px;color:var(--ink);font:650 13px/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation
+}
+.collection-group summary::-webkit-details-marker{display:none}
+.collection-group summary::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px 3px}
+.collection-group[open] summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.collection-group summary:hover,.collection-group[open] summary{background:#ffffff07}
+.collection-group summary:focus-visible{outline:2px solid #dddde1;outline-offset:1px}
+.collection-group-size{margin-left:auto;color:#b5b5bc;font:550 11px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#collection-drawer .collection-group nav{margin-top:4px}
+#collection-drawer .collection-group nav a{min-height:clamp(25px,calc((100dvh - 188px)/20),43px)}
+@media(max-height:790px){#collection-drawer .collection-group nav a{min-height:clamp(24px,calc((100dvh - 170px)/10),43px)}}
+@media(max-width:500px) and (min-height:791px) and (max-height:900px){
+ #collection-drawer .collection-group nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+ #collection-drawer .collection-group nav a{display:grid;grid-template-columns:16px minmax(0,1fr);row-gap:1px;column-gap:5px;align-content:center;padding:3px 5px;font-size:12px}
+ #collection-drawer .collection-group nav img{width:15px;height:15px;grid-row:1 / span 2}
+ #collection-drawer .collection-group nav .collection-count{grid-column:2;font-size:10px;justify-self:end}
+}
+@media(max-width:410px) and (max-height:635px){
+ .collection-group summary{min-height:30px}
+ .collection-group-stack{gap:4px}
+ #collection-drawer .collection-group nav a{min-height:0}
+}
+@media(max-height:490px) and (min-width:590px){
+ .collection-group summary{min-height:28px}
+ #collection-drawer .collection-group nav a{min-height:clamp(23px,calc((100dvh - 150px)/7),39px)}
+}
+@media(max-height:390px) and (min-width:640px){
+ #collection-drawer .collection-group nav a{min-height:clamp(21px,calc((100dvh - 146px)/5),39px)}
+}
