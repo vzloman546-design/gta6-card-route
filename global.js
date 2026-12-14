@@ -157,7 +157,7 @@
     progress.max=points.length;progress.value=got;
     const status=el('status');
     if(pending) status.textContent='Строю маршрут…';
-    else if(!route.length) status.textContent='Все точки с текущими настройками уже отмечены.';
+    else if(!route.length) status.textContent=onlyWater?'Все подводные точки уже отмечены.':'Все точки с текущими настройками уже отмечены.';
     else status.textContent=route.length+' · '+fmt.format(totalMeters()/1000)+' км по прямой';
     if(noSave) status.textContent+=' · Отметки не сохраняются в этом браузере.';
   }
@@ -263,7 +263,7 @@
   }
   function rebuild() {
     refreshSaved(); const id=++token;
-    const candidates=points.filter(p=>!found(p) && (el('water').checked || !p.underwater));
+    const candidates=points.filter(p=>!found(p) && (onlyWater ? p.underwater : includeWater || !p.underwater));
     const from=candidates.length?[candidates[0].x,candidates[0].y]:null;
     if(!from || !candidates.length){busyInput=null;pending=false;anchor=from;route=[];selected=null;paint();return;}
     const msg={token:id,points:candidates.map(p=>[p.x,p.y]),start:from};
@@ -278,9 +278,31 @@
     } catch {window.setTimeout(()=>receive(fallback(msg)),0);}
   }
   const WATER_KEY='gta6-atlas-include-water-v1';
-  try{el('water').checked=localStorage.getItem(WATER_KEY)!=='0';}catch{}
-  el('water').addEventListener('change',()=>{
-    try{localStorage.setItem(WATER_KEY,el('water').checked?'1':'0');}catch{}
+  const ONLY_WATER_KEY='gta6-atlas-only-water-v1';
+  const includeToggle=el('water'), onlyToggle=el('only-water');
+  let includeWater=true, onlyWater=false;
+  function paintWaterToggles() {
+    includeToggle.checked=onlyWater || includeWater;
+    includeToggle.disabled=onlyWater;
+    onlyToggle.checked=onlyWater;
+  }
+  function loadWaterPrefs() {
+    try {
+      includeWater=localStorage.getItem(WATER_KEY)!=='0';
+      onlyWater=localStorage.getItem(ONLY_WATER_KEY)==='1';
+    } catch {}
+    paintWaterToggles();
+  }
+  loadWaterPrefs();
+  includeToggle.addEventListener('change',()=>{
+    includeWater=includeToggle.checked;
+    try{localStorage.setItem(WATER_KEY,includeWater?'1':'0');}catch{}
+    rebuild();
+  });
+  onlyToggle.addEventListener('change',()=>{
+    onlyWater=onlyToggle.checked;
+    try{localStorage.setItem(ONLY_WATER_KEY,onlyWater?'1':'0');}catch{}
+    paintWaterToggles();
     rebuild();
   });
   el('query').addEventListener('input',()=>{show=100;paintList();});
@@ -288,14 +310,14 @@
   el('minus').addEventListener('click',()=>zoom(1/.75));
   el('overview').addEventListener('click',()=>setView(defaultView.slice()));
   window.addEventListener('storage',e=>{
-    if(e.key===WATER_KEY || e.key===null) {
-      try{el('water').checked=localStorage.getItem(WATER_KEY)!=='0';}catch{}
+    if(e.key===WATER_KEY || e.key===ONLY_WATER_KEY || e.key===null) {
+      loadWaterPrefs();
       rebuild();
     } else if(Object.values(sets).some(s=>s.key===e.key)) rebuild();
   });
   window.addEventListener('pageshow',e=>{
     if(!e.persisted)return;
-    try{el('water').checked=localStorage.getItem(WATER_KEY)!=='0';}catch{}
+    loadWaterPrefs();
     rebuild();
   });
   svg.style.touchAction='none';
