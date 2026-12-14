@@ -212,7 +212,7 @@ if(selectedRow&&list.scrollHeight>list.clientHeight){
   [...new Set(p.map(x=>x.s).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')).forEach(s=>select.add(new Option(s,s)));
   const summary=html('output');summary.setAttribute('aria-live','polite');summary.id='card-results';
   const controls=html('div');controls.className='set-filter-line';controls.append(select,summary);input.after(controls);
-  const css=html('dive');css.textContent='.set-filter-line{display:flex;gap:8px;align-items:center;margin-top:8px}.set-filter-line select{flex:1;min-width:0;background:#191d25;color:#e4e9f1;border:1px solid #444d5c;border-radius:9px;padding:7px 8px;font:inherit;font-size:12px}.set-filter-line output{white-space:nowrap;color:#b9c3cf;font-size:12px}.card-empty{padding:10px 12px}.card-empty p{margin:0 0 7px}.card-empty button{font:inherit;font-size:13px;border:1px solid #687890;border-radius:8px;padding:6px 10px;color:#ebf4ff;background:#232c38}';document.head.append(css);
+  const css=html('style');css.textContent='.set-filter-line{display:flex;gap:8px;align-items:center;margin-top:8px}.set-filter-line select{flex:1;min-width:0;background:#191d25;color:#e4e9f1;border:1px solid #444d5c;border-radius:9px;padding:7px 8px;font:inherit;font-size:12px}.set-filter-line output{white-space:nowrap;color:#b9c3cf;font-size:12px}.card-empty{padding:10px 12px}.card-empty p{margin:0 0 7px}.card-empty button{font:inherit;font-size:13px;border:1px solid #687890;border-radius:8px;padding:6px 10px;color:#ebf4ff;background:#232c38}';document.head.append(css);
   input.placeholder='Номер, название или район';input.setAttribute('aria-label','Поиск по номеру маршрута, названию или району');
   const norm=s=>String(s||'').toLocaleLowerCase('ru').replace(/ё/g,'е').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const records=p.map(q=>norm([q.n,q.s,q.a].join(' ')));
@@ -297,7 +297,7 @@ if(selectedRow&&list.scrollHeight>list.clientHeight){
   button.title = 'Показать только путь от предыдущей точки до следующей';
   button.setAttribute('aria-pressed','false');
   shell.append(button);
-  const css = document.createElement('dive');
+  const css = document.createElement('style');
   css.textContent = '.gm-lens{position:absolute;z-index:2;bottom:12px;left:12px;border:1px solid #53677d;border-radius:12px;background:#17222eef;color:#f1f7ff;padding:0 12px;min-height:44px;font:600 13px/1.2 system-ui;cursor:pointer;box-shadow:0 2px 9px #0005}.gm-lens:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border:1.5px solid currentColor;border-radius:50%}.gm-lens[aria-pressed=true]:before{background:#75e4c1;color:#75e4c1}.gm-lens:focus-visible,#map:focus-visible{outline:3px solid #ffca6c;outline-offset:-3px}';
   document.head.append(css);
   drawMap = function () {
@@ -394,13 +394,17 @@ if(selectedRow&&list.scrollHeight>list.clientHeight){
 })();
 
 </script><button id="collection-toggle" class="collection-edge-tab" type="button" aria-controls="collection-drawer" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5L12 3ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Меню</span></button><dialog id="collection-drawer" aria-labelledby="collection-drawer-title"><div class="collection-drawer-inner"><header class="collection-drawer-head"><h2 id="collection-drawer-title">Коллекции</h2><button id="collection-close" class="collection-close" type="button" aria-label="Закрыть меню" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><nav class="collections" aria-label="Маршрут коллекционных предметов">
-<a href="./?menu=20261214-9" data-collection="cards"><img src="game-icon-collectible-card.webp" alt="" aria-hidden="true" width="18" height="18"><span>Коллекционные карточки</span></a>
-<a href="./flamingos.html?menu=20261214-9" data-collection="flamingos"><img src="game-icon-cocaine-flamingo.webp" alt="" aria-hidden="true" width="18" height="18"><span>Кокаиновые фламинго</span></a>
-<a href="./meteors.html?menu=20261214-9" data-collection="meteors"><img src="game-icon-meteorite-v2.webp" alt="" aria-hidden="true" width="18" height="18"><span>Осколки метеоритов</span></a>
-<a href="./watches.html?menu=20261214-9" data-collection="watches"><img src="game-icon-luxury-watch.webp" alt="" aria-hidden="true" width="18" height="18"><span>Дорогие часы</span></a>
-<a href="./reading.html?menu=20261214-9" data-collection="reading"><img src="game-icon-magazine-book.webp" alt="" aria-hidden="true" width="18" height="18"><span>Журналы, книги и комиксы</span></a>
-<a href="./style-magazines.html?menu=20261214-9" data-collection="styles"><img src="game-icon-style-magazine.webp" alt="" aria-hidden="true" width="18" height="18"><span>Журналы стиля</span></a>
-<a href="./book-swaps.html?menu=20261214-9" data-collection="swaps"><img src="game-icon-book-swap.webp" alt="" aria-hidden="true" width="18" height="18"><span>Пункты книгообмена</span></a>
-<a href="./kenton.html?menu=20261214-9" data-collection="kenton"><img src="game-icon-kenton.webp" alt="" aria-hidden="true" width="18" height="18"><span>Сокровища Кентона</span></a>
-<a href="./underwater.html?menu=20261214-9" data-collection="underwater" aria-current="page"><img src="game-icon-underwater.webp" alt="" aria-hidden="true" width="18" height="18"><span>Подводные тайны</span></a>
+<a href="./?menu=20261214-10" data-collection="cards"><img src="game-icon-collectible-card.webp" alt="" aria-hidden="true" width="18" height="18"><span>Коллекционные карточки</span></a>
+<a href="./flamingos.html?menu=20261214-10" data-collection="flamingos"><img src="game-icon-cocaine-flamingo.webp" alt="" aria-hidden="true" width="18" height="18"><span>Кокаиновые фламинго</span></a>
+<a href="./meteors.html?menu=20261214-10" data-collection="meteors"><img src="game-icon-meteorite-v2.webp" alt="" aria-hidden="true" width="18" height="18"><span>Осколки метеоритов</span></a>
+<a href="./watches.html?menu=20261214-10" data-collection="watches"><img src="game-icon-luxury-watch.webp" alt="" aria-hidden="true" width="18" height="18"><span>Дорогие часы</span></a>
+<a href="./reading.html?menu=20261214-10" data-collection="reading"><img src="game-icon-magazine-book.webp" alt="" aria-hidden="true" width="18" height="18"><span>Журналы, книги и комиксы</span></a>
+<a href="./style-magazines.html?menu=20261214-10" data-collection="styles"><img src="game-icon-style-magazine.webp" alt="" aria-hidden="true" width="18" height="18"><span>Журналы стиля</span></a>
+<a href="./book-swaps.html?menu=20261214-10" data-collection="swaps"><img src="game-icon-book-swap.webp" alt="" aria-hidden="true" width="18" height="18"><span>Пункты книгообмена</span></a>
+<a href="./kenton.html?menu=20261214-10" data-collection="kenton"><img src="game-icon-kenton.webp" alt="" aria-hidden="true" width="18" height="18"><span>Сокровища Кентона</span></a>
+<a href="./underwater.html?menu=20261214-10" data-collection="underwater" aria-current="page"><img src="game-icon-underwater.webp" alt="" aria-hidden="true" width="18" height="18"><span>Подводные тайны</span></a>
+<a href="./doubloons.html?menu=20261214-10" data-collection="doubloons"><img src="game-icon-doubloons.webp" alt="" aria-hidden="true" width="18" height="18"><span>Золотые дублоны</span></a>
+<a href="./landmarks.html?menu=20261214-10" data-collection="landmarks"><img src="game-icon-landmarks.webp" alt="" aria-hidden="true" width="18" height="18"><span>Достопримечательности WAiNK</span></a>
+<a href="./sculptures.html?menu=20261214-10" data-collection="sculptures"><img src="game-icon-sculptures.webp" alt="" aria-hidden="true" width="18" height="18"><span>Скульптуры WAiNK</span></a>
+<a href="./curiosities.html?menu=20261214-10" data-collection="curiosities"><img src="game-icon-curiosities.webp" alt="" aria-hidden="true" width="18" height="18"><span>Диковинки WAiNK</span></a>
 </nav></div><button id="collection-tab-close" class="collection-edge-tab" type="button" aria-label="Свернуть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5L12 3ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Меню</span></button></dialog><script src="collections-edge.js" defer></script></body></html>
