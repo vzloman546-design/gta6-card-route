@@ -1,0 +1,9 @@
+.atlas-credit{box-sizing:border-box;position:absolute;z-index:2;right:9px;bottom:9px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 18px);min-height:26px;padding:4px 8px;border:1px solid #7996aa66;border-radius:8px;background:#132331dd;color:#e3edf6;white-space:nowrap;font:500 11px/1.2 system-ui,sans-serif;text-decoration:none}
+.atlas-credit strong{font-weight:650}
+.atlas-credit svg{width:13px;height:13px;flex:none;fill:currentColor}
+.atlas-credit:hover{background:#1b3345;color:#fff;text-decoration:none}
+.atlas-credit:focus-visible{outline:2px solid #b2e8fa;outline-offset:2px}
+@media(max-width:540px){
+ .atlas-credit{right:7px;bottom:7px;font-size:10px;padding:5px 7px;min-height:28px}
+ .atlas-credit-detail{display:none}
+}

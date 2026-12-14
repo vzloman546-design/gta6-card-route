@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "GTA Atlas",
+  "short_name": "GTA Atlas",
+  "lang": "ru",
+  "description": "Интерактивная карта коллекционок GTA VI",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121822",
+  "theme_color": "#121822",
+  "icons": [
+    {
+      "src": "./atlas-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./atlas-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
