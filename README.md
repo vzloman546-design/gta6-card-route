@@ -1,6 +1,6 @@
 # Атлас коллекционных предметов GTA VI
 
-[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункты книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html)
+[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункты книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html) · [Сокровища Кентона](https://vzloman546-design.github.io/gta6-card-route/kenton.html)
 
 Интерактивный маршрут по 480 карточкам в прежнем порядке. Можно искать по номеру (например, #14), названию, району и набору, фильтровать наборы, перейти к следующей несобранной карточке и отправить ссылку на выбранную. Линия на карте не заменяет навигатор игры: отрезки рассчитаны по прямой. Маршрут и фотографии сохранены.
 
@@ -25,6 +25,14 @@
 Все семь точек по [карте GTABase](https://www.gtabase.com/gta-6/map/?feature=book-swap) и [ориентирам Leonida Field Guide](https://leonidatrails.com/book-swaps). Маршрут 20,4 км по прямой без возврата. Прогресс хранится отдельно. Авторы фото по метаданным GTABase: Anna Lee, Conner Shaner, Dawid Porwoł, s4ulo, The Shershah.
 
 Меню маршрутов открывается язычком «Меню» у левого края экрана.
+
+## Сокровища Кентона
+
+41 находка в семи наборах и одна дополнительная отметка у подводного сооружения Burg, которую источник не привязывает к набору. Данные сверены по [42 меткам GTABase](https://www.gtabase.com/gta-6/map/?feature=treasure). Для 100% игры нужно закончить пять из семи наборов. Отметки на карте не заменяют сдачу находок Кентону в игре. Категории «Дублоны» и «Подводные тайны» сюда не входят.
+
+Прямая линия показывает порядок точек, а не траекторию подъезда или погружения. Прогресс хранится отдельно от остальных коллекций.
+
+Авторы скриншотов по данным GTABase: anghelo0525, Gui010, Mimile, NeffOG, Nick Antipin, Omar Arzoun, Sebastian Małek.
 
 ## Прогресс
 
