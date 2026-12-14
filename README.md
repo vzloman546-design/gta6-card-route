@@ -64,6 +64,11 @@
   Для плейлистов четыре афиши La Perle обязательны, три плаката The Vault взаимозаменяемы ([PowerPyx](https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/)).
   Муралы снимаются камерой телефона ([ориентиры и условия зачёта](https://snapmatic.org/missions/1010-murals)).
 
+## Стрит-арт Ahol
+
+- **112 отдельных объектов**, порядок точек оптимизирован по прямой. [Координаты и фото GTABase](https://www.gtabase.com/gta-6/map/?feature=ahol-street-art); авторы снимков: .Murilo, andras0666, AP, Berke Esat, BlackKahn, Cap_0501, CHEN for GAMING, Chloe, chriscord., Clyde, Conner Shaner, deonspax, Dylan Was Here, Eravi, Florian “Der Flori” H., Freya, George, HomieVercetti, J V, J.krollin, Jorgia, Key Aturhead, Krodoo, Luiggi Costa Rodrigues, lxdyylife, maikshinoda, Maro, Matamor, Michael Belew, Noche said, PAD, Pascal, periphery, Philipp_23, ptkone8400, Robin Guyenet, Sylvain Vdb, Tarun, Tom, ToToMas, victor_dbs, Vivien87, You_Bloody_Rock, Yv, 井茶橘.
+- На исходной карте 113 меток, включая второй Pallet 353 без снимка. Оставлена одна подтверждённая точка с фото; [игровой набор содержит 112 сканов](https://www.powerpyx.com/gta-6-all-ahol-street-art-locations-geographies-of-trash/).
+
 ## Прогресс
 
 Отметки и выбранная карточка прежней версии сохраняются в том же профиле браузера. Прогресс фламинго хранится отдельно от карточек. Прогресс тестовой версии можно перенести через экспорт и импорт в меню «Инструменты». Для другого браузера или устройства предусмотрены выгрузка JSON и объединение с отметками из файла. Аккаунт не нужен.
