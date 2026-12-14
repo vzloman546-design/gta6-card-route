@@ -262,7 +262,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-37');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-38');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
@@ -320,7 +320,7 @@
     if(key!==planKey){plan=null;for(const slug of Object.keys(memory)) delete memory[slug];}
     planKey=key;
     refreshSaved();
-    const eligible=points.filter(p=>!excluded.has(p.slug) && (onlyWater ? p.underwater : includeWater || !p.underwater));
+    const eligible=points.filter(p=>!excluded.has(p.slug) && (onlyWater ? p.underwater : includeWater || (!p.underwater && p.slug!=='fishing')));
     eligibleCount=eligible.length;
     if(!force){
       const cached=plan?.filter===signature?plan:loadPlan(key,signature);
