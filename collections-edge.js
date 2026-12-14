@@ -60,6 +60,7 @@
   };
   const refresh = () => rows.forEach(render);
   refresh();
+  window.addEventListener('atlas-progress-change', ({detail})=>rows.filter(r=>r.key===detail?.key).forEach(render));
   window.addEventListener('pageshow', refresh);
   document.getElementById('collection-toggle')?.addEventListener('click', refresh);
   window.addEventListener('storage', ({key}) => {
