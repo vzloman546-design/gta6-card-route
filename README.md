@@ -1,6 +1,6 @@
 # Атлас коллекционных предметов GTA VI
 
-[Карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Метеориты](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Чтение](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html)
+[Карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Метеориты](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Комиксы, журналы и книги](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html)
 
 Интерактивный маршрут по 480 карточкам в прежнем порядке. Можно искать по номеру (например, #14), названию, району и набору, фильтровать наборы, перейти к следующей несобранной карточке и отправить ссылку на выбранную. Линия на карте не заменяет навигатор игры: отрезки рассчитаны по прямой. Маршрут и фотографии сохранены.
 
@@ -39,3 +39,5 @@
 Авторы скриншотов для часов (по метаданным GTABase): BigVercetti, Blake McGuire, CHILY_ ON-TOP, Christian Druan, Conner Shaner, Dan, der.vossi, Do okie (Stormvoik), Dylan, envisions, Enz0nes, Jqy, Kevin, Keybobs, Konrad, MemeHub, Mike_Mezzane, miles deville, PolitePole, repaet, RGC, RhetoricalGambit, Tarun, TFSLysander.
 
 Авторы скриншотов для раздела чтения (по метаданным GTABase): AgMonDie, Alex, Angelo Cáceres, anghelo0525, Antany Meed, Arnaud, ARranger_Z, binarysunset, bkioni, Blake McGuire, chriscord., Conner Shaner, cufaliana, Czeryba, D_Rock, Daniel Bautista, Daniel Pieper, Dewi, Draco, Dreadhead, DUDARINDA _, Eravi, Erick Israel, Flairons, FoulBunnie, from, Gabrielle Oliveira, Garryn Skrine, GoofyAhhFace, Gustavo, Harriett Sykes, HQv2, iluzijx, Ithalo Conde, Ivan, jaifernandes, Junesville, Kaan, Keybobs, kimmobooi, Leah, Lee, lethaus3478, Malina, Marv, Matamor, Matt Bond, Matthew Ziolkowski, Max, MemeHub, Mickael, Miguel Molina, Mike_Mezzane, Mimile, monicaaaa_222, Mrs. Tokyo, Munki__Boi, Nick kempe, Nico Wilke, Noche said, NotMart, Omar Arzoun, Pablo Flores, Paul Jurgensen, Redsito, repaet, RhetoricalGambit, Rogato R, Shane, SiniSTER, SirConfusion, sonofwar777, SuperShop, The Shershah, txniiiibaby, Uncharted, VeteranDice, Vitalij Vypryazhkin, Yabbiebait, ZAIIKXD, Антон Диронов.
+
+Пиктограммы меню: [игровые обозначения на карте GTABase](https://www.gtabase.com/gta-6/map/).
