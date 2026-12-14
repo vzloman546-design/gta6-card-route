@@ -11,3 +11,7 @@
 /* Four real links keep collections shareable and keyboard-accessible. */
 .collections{display:inline-flex;flex-wrap:wrap}
 @media(max-width:550px){.hero:has(.collections) .collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%}.collections>a{min-width:0;justify-content:flex-start;padding-inline:10px}.hero:has(.collections)>h1{min-width:0}}
+
+@media(max-width:550px){.hero:has(.collections) .collections{grid-template-columns:repeat(3,max-content)}.collections>a{font-size:12px;padding-inline:7px;gap:4px}.collections>a svg{width:14px;height:14px}}
+
+@media (max-width:380px){.collections>a{font-size:11px;padding-inline:5px;gap:3px}.collections>a svg{width:12px;height:12px}}

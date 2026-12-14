@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Журналы стиля GTA VI: маршрут, подсказки, фото и отметки."><title>Журналы стиля · GTA VI</title><style>
+:root{color-scheme:light;--ink:#1d1d1f;--muted:#6d6d73;--line:#e5e5ea;--blue:#006bd6;--surface:#fff;--bg:#f4f4f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #006bd6;outline-offset:3px}.top{position:sticky;top:0;z-index:5;height:54px;background:#ffffffec;backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1500px)/2));gap:16px}.logo{font-size:17px;font-weight:720;letter-spacing:-.4px}.logo span{color:var(--muted);font-weight:550;margin-left:10px;font-size:13px}.top a{font-size:13px}.hero{max-width:1544px;margin:auto;padding:26px 22px 22px;display:flex;justify-content:space-between;align-items:end;gap:14px}.eyebrow{font-size:12px;font-weight:750;color:#0060c3;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}h1{font-size:clamp(34px,4.4vw,62px);letter-spacing:-.057em;line-height:1;margin:0}h2{font-size:clamp(24px,2.1vw,32px);line-height:1.04;letter-spacing:-.045em;margin:4px 0 8px}p{margin:0}.subtitle{color:var(--muted);margin:9px 0 0;font-size:15px}.progressbox{min-width:132px;text-align:right;font-size:15px;font-weight:650}progress{display:block;width:132px;height:7px;margin:6px 0 0 auto;accent-color:var(--blue)}.layout{max-width:1544px;margin:auto;padding:0 22px;display:grid;grid-template-columns: minmax(0,1.58fr) minmax(350px,1fr);gap:16px;min-height:640px;height:calc(100dvh - 206px)}.map,.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;min-height:0;overflow:hidden;box-shadow:0 10px 24px #1723300a}.map{position:relative;background:#2f7c94;isolation:isolate}svg#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}svg#map:active{cursor:grabbing}.map circle{cursor:pointer}.zoom{position:absolute;right:13px;top:13px;display:grid;gap:5px}.zoom button{background:#fffc;border:1px solid #fff9;border-radius:13px;box-shadow:0 3px 12px #20324929;color:#153a55;width:40px;height:40px;font-size:21px;font-weight:640;backdrop-filter:blur(14px)}.legend{pointer-events:none;position:absolute;bottom:12px;left:12px;background:#f9fbfde8;color:#354451;border-radius:10px;padding:7px 10px;font-size:11px;box-shadow:0 2px 10px #173a5530}.panel{display:grid;grid-template-rows:auto minmax(0,1fr)}.control-area{padding:14px 14px 11px;border-bottom:1px solid var(--line);background:#fff;z-index:1}.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.controls select,.btn,.query{border:1px solid #e6e6ec;background:#f5f5f7;border-radius:12px;color:#1d1d1f;padding:8px 11px;font-size:13px}.btn:hover:not(:disabled){background:#e8e8ed}.controls select{min-width:0;flex:1}.controls .small{font-size:12px;display:flex;align-items:center;gap:4px;color:#4f5156;white-space:nowrap}.controls .small input{accent-color:var(--blue)}.query{display:block;width:100%;margin-top:8px}.panel-body{overflow:auto;overscroll-behavior:contain}.detail{padding:15px 15px 13px}.tag{display:inline-block;font-size:12px;color:#0058b0;font-weight:700;background:#eaf3ff;padding:4px 8px;border-radius:99px}.meta{font-size:13px;color:var(--muted)}.photo{height:clamp(125px,20vh,218px);display:block;position:relative;background:#f0f0f2;border-radius:15px;overflow:hidden;margin:12px 0 6px}.photo img{width:100%;height:100%;object-fit:contain;display:block;background:#101217}.photo .bad{position:absolute;inset:0;display:grid;place-items:center;color:#36516d;background:#eef2f8;font-size:13px}.credit{display:block;text-align:right;font-size:11px;color:#63646b}.hint{margin:11px 0;padding:12px 13px;background:#f5f5f7;border-radius:13px;font-size:14px;line-height:1.4}.hint span{display:block;font-weight:700;font-size:12px;letter-spacing:.025em;margin-bottom:4px}.detail-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.primary{background:var(--blue);color:#fff;border-color:transparent}.primary:hover:not(:disabled){background:#005fbf}.source{font-size:12px;margin-left:auto}.list{padding:0 12px 12px}.listhead{border-top:1px solid var(--line);padding:10px 2px 5px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:650}.row{display:flex;align-items:center;gap:10px;border-bottom:1px solid #efeff2;padding:2px 6px;border-radius:8px}.row.sel{background:#edf5ff}.row.done{opacity:.62}.row input{accent-color:var(--blue);width:17px;height:17px;margin:0}.row button{border:0;background:transparent;display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:left;padding:7px 1px;color:var(--ink)}.row button:hover strong{color:var(--blue)}.row strong{font-size:14px}.row b{font-variant-numeric:tabular-nums;color:#096bd0;margin-right:8px}.row small{color:var(--muted);font-size:11px}.foot{max-width:1544px;margin:auto;padding:13px 22px;color:var(--muted);font-size:11px;line-height:1.65}
+@media(max-width:850px){.hero{padding:17px 14px 15px}.subtitle{font-size:13px}.layout{grid-template-columns:1fr;min-height:0;height:auto;padding:0 12px;gap:10px}.map{height:46dvh;min-height:270px;border-radius:18px}.panel{max-height:none;min-height:0;border-radius:18px}.panel-body{overflow:visible}.detail{padding-top:12px}.foot{padding:11px 14px}.photo{height:180px}.list{max-height:430px;overflow:auto}.top{height:47px;padding:0 14px}.progressbox{font-size:13px;min-width:96px}progress{width:96px}}
+.photo{border:0;padding:0;width:100%;height:auto;aspect-ratio:16/9;max-height:245px}.photo img{object-fit:contain}.photo:hover{box-shadow:0 6px 20px #0001}.photo-dialog{position:relative;max-width:min(94vw,1440px);max-height:94dvh;padding:0;border:none;border-radius:20px;overflow:hidden;background:#15171a}.photo-dialog::backdrop{background:#091118d9;backdrop-filter:blur(7px)}.photo-dialog img{max-width:100%;max-height:88dvh;display:block}.close-photo{position:absolute;z-index:1;top:10px;right:10px;width:40px;height:40px;color:#fff;background:#16181ccc;border:1px solid #fff4;border-radius:50%;font-size:24px}.foot details p{margin-top:5px}.foot summary{cursor:pointer}.credit{display:none}/* Dark theme */
+:root{color-scheme:dark;--ink:#f4f4f7;--muted:#a9a9b3;--line:#303037;--blue:#8dc4ff;--surface:#19191d;--bg:#101012}
+.top{background:#151519ef}.eyebrow{color:#8ac2ff}.map,.panel{box-shadow:0 12px 35px #0005}.control-area{background:#19191d}.btn,.query{border-color:#393942;background:#24242b;color:#f5f5f8}.controls .small{color:#c1c1c9}.btn:hover:not(:disabled){background:#373741}.primary{background:#0b69d1;color:#fff;border-color:#0b69d1}.primary:hover:not(:disabled){background:#147bee}.tag{color:#b7d9ff;background:#213750}.hint,.photo{background:#25252d}.photo .bad{color:#c5d6ef;background:#202733}.close-photo{background:#16181ccc}.row{border-bottom-color:#2b2b31}.row.sel{background:#223348}.row b{color:#a6cfff}.zoom button{background:#1b222de8;color:#f2f6ff;border-color:#53627870}.legend{background:#171f2de8;color:#edf4ff}.map svg :is(image,.map-ocean){filter:brightness(.87) saturate(.91)}.foot details{font-size:11px}
+/* Desktop viewport layout */
+@media (hover:hover) and (pointer:fine) {
+ html,body{height:100%;margin:0;overflow:hidden}
+ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding-bottom:clamp(20px,3dvh,32px)}
+ .top{position:static}
+ .hero,.foot{width:100%;margin:0 auto}
+ .hero{padding-block:clamp(8px,2.4vh,24px) clamp(8px,2vh,20px)}
+ .layout{width:100%;height:auto;min-height:0;margin:0 auto;overflow:hidden}
+ .map,.panel{min-height:0;height:auto}
+ .panel{max-height:100%}
+ .panel-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+ .list{max-height:none;overflow:visible}
+ .foot{padding-block:6px;max-height:12vh;overflow:auto}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:850px) {
+ .layout .map,.layout .panel{flex:1 1 0;min-height:0;height:auto}
+}
+@media (hover:hover) and (pointer:fine) and (max-height:690px) {
+ .top{height:42px}
+ .hero h1{font-size:clamp(28px,4vw,47px)}
+ .hero .subtitle{margin-top:5px}
+ .photo{max-height:180px}
+}
+.route-caption{font-size:clamp(12px,1.05vw,15px);line-height:1.35;color:#a9a9b3;margin-top:8px}.route-caption b{color:#d9e8fb;font-weight:650}.route-caption span{padding:0 3px}@media (max-width:530px){.hero .route-caption{max-width:27ch}.hero .route-caption b{white-space:nowrap}}
+</style><meta name="author" content="Подложка: GTADB.ORG и участники; данные и снимки: GTABase и авторы кадров"><link rel="license" href="https://creativecommons.org/licenses/by/4.0/"><meta name="hint-language" content="ru"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLQmtC+0LvQu9C10LrRhtC40L7QvdC90LDRjyDQutCw0YDRgtC+0YfQutCwINGBINC80LXRgtC60L7QuSI+CiA8cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxNCIgZmlsbD0iIzE3MWMyYSIgc3Ryb2tlPSIjNTE2MTgwIiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGQ9Ik0yNSAxNGgyMWE0IDQgMCAwIDEgNCA0djMwYTQgNCAwIDAgMS00IDRIMjZhNCA0IDAgMCAxLTQtNFYxOGE0IDQgMCAwIDEgMy00WiIgZmlsbD0iI2RjZWNmZiIvPgogPHBhdGggZD0iTTM3IDE4djdoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGJiYWYyIiBzdHJva2Utd2lkdGg9IjMuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiA8cGF0aCBkPSJNNDIgMzFjMCAxMi0xNSAyMi0xNSAyMlMxMiA0MyAxMiAzMWExNSAxNSAwIDEgMSAzMCAwWiIgZmlsbD0iIzI2OGFmZiIgc3Ryb2tlPSIjMTcxYzJhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KIDxjaXJjbGUgY3g9IjI3IiBjeT0iMzEiIHI9IjUuOCIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="classic-tools.css"><link rel="stylesheet" href="collections.css"></head>
+<body>
+<header class="hero"><div><nav class="collections" aria-label="Маршрут коллекционных предметов">
+  <a href="./" data-collection="cards"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 5.2 3.8 5a2 2 0 0 0-2.2 1.8L.9 16.9a2 2 0 0 0 1.8 2.2l1.5.1"/><rect x="6" y="3" width="15" height="18" rx="3"/><path d="m13.5 8 3 4-3 4-3-4z"/></svg>Карточки</a>
+  <a href="./flamingos.html" data-collection="flamingos"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 12c3.4.4 4.7-1.6 7.8-1.6 2 0 3.5 1.3 5.1 1.3 1.7 0 2.4-1.2 2.1-2.7l-1.3-4.1A2.8 2.8 0 0 1 21 3.4l1.2 2.3-2.8-.5"/><path d="M2 12c1.4 3.1 4.1 4.9 7.5 4.9 3.3 0 5.5-2 5.8-5.2m-5.2 5.1V22m2.8-6.1 1.5 2.9h3.3"/></svg>Фламинго</a>
+<a href="./meteors.html" data-collection="meteors"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m19.7 2.8-7.9 5.4M21 7.5l-4.1 3.3M13.5 2l-5.3 7"/><path d="m11 9.5 2.8 2.4.8 4.7-3.4 4.1-5.1.1-3-3.5.7-5 3.7-2.8z"/><path d="m7.7 13.6 1.4 1.1m.3 3.2 1.2-.3"/></svg>Метеориты</a>
+<a href="./watches.html" data-collection="watches"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><path d="m8.6 5.9.9-3.4h5l.9 3.4m-6.8 12.2.9 3.4h5l.9-3.4M12 8.5v3.7l2.2 1.3"/></svg>Часы</a>
+<a href="./reading.html" data-collection="reading"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 5c-2-2-5-2-9-1v15c4-1 7-1 9 1 2-2 5-2 9-1V4c-4-1-7-1-9 1zm0 0v15"/></svg>Чтение</a>
+<a href="./style-magazines.html" data-collection="styles" aria-current="page"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2.5c.9 5 4.5 8.6 9.5 9.5-5 .9-8.6 4.5-9.5 9.5-.9-5-4.5-8.6-9.5-9.5 5-.9 8.6-4.5 9.5-9.5Z"/></svg>Журналы стиля</a>
+</nav><h1>Журналы стиля</h1><p class="route-caption">45 мест для сканирования через WAiNK <span aria-hidden="true">·</span> <b>53,0 км по прямой</b></p></div><div class="progressbox"><span id="pct" aria-live="polite">0 из 45</span><progress id="progress" max="45" value="0" aria-label="Отмечено мест"></progress></div></header>
+<main class="layout">
+<section class="map" aria-label="Карта маршрута"><svg id="map" viewBox="0 0 1200 1700" aria-label="Географическая карта с пронумерованными остановками"><rect x="-2000" y="-2000" width="5400" height="6700" class="map-ocean" fill="#2f90af"/><image x="-50" y="-30" width="1300" height="1800" href="overview.webp"/><image x="-50" y="-230" width="1300" height="200" href="overview-north-full.webp"/><g id="detailtiles" pointer-events="none"></g><g id="paths"></g><g id="pins"></g></svg><div class="zoom"><button id="plus" aria-label="Приблизить">+</button><button id="minus" aria-label="Отдалить">−</button><button id="fit" title="К выбранному журналу" aria-label="К выбранному журналу">⤢</button><button id="overview" title="Вся карта" aria-label="Вся карта">⌂</button></div></section>
+<aside class="panel" aria-label="Издания"><div class="control-area"><div class="controls"><label class="small"><input type="checkbox" id="hide"> Скрыть найденные</label></div><input class="query" id="query" type="search" placeholder="Поиск по номеру, названию или району" aria-label="Поиск по журналам стиля"></div><div class="panel-body"><article id="detail" class="detail"></article><section class="list"><div class="listhead">Остановки маршрута</div><div id="list"></div></section></div></aside>
+</main>
+<dialog id="photo-dialog" class="photo-dialog" aria-label="Снимок места"><button type="button" class="close-photo" id="hide-photo" aria-label="Закрыть фотографию">×</button><img id="large-photo" alt=""></dialog>
+
+<script>window.ROUTE={"data":[{"id":"magazine-059","n":"Cowboy Horseshoe Mustache (Джейсон)","a":"Watson Bay","s":"Журналы стиля (WAiNK)","x":-4930,"y":-2990,"hint":"На стуле в спальне.","photo":{"group":1,"key":"magazine-059"}},{"id":"style-magazine-001","n":"Mutton Chops (Джейсон)","a":"Watson Bay","s":"Журналы стиля (WAiNK)","x":-5150,"y":-3127,"hint":"В приёмной на первом этаже северо-западной части здания. На деревянном столике с лампой у стойки.","photo":{"group":4,"key":"style-magazine-001"}},{"id":"magazine-050","n":"The Freedom Raft","a":"Mariana County","s":"Журналы стиля (WAiNK)","x":-5925,"y":-6153,"hint":"На полу хижины с ультрафиолетовой ловушкой для насекомых. Поднимись по пандусу.","photo":{"group":1,"key":"magazine-050"}},{"id":"style-magazine-007","n":"Pop Star (макияж Лусии)","a":"Abismo Key","s":"Журналы стиля (WAiNK)","x":-5236,"y":-7273,"hint":"Рядом со стулом за домом. Отсканируй через WAiNK.","photo":{"group":4,"key":"style-magazine-007"}},{"id":"magazine-049","n":"Sunset Blush (макияж Лусии)","a":"Key Lento","s":"Журналы стиля (WAiNK)","x":-2746,"y":-6078,"hint":"На кровати. Отсканируй через WAiNK.","photo":{"group":1,"key":"magazine-049"}},{"id":"magazine-036","n":"Red Braided Cornrows Top Knot (Джейсон)","a":"Key Lento","s":"Журналы стиля (WAiNK)","x":-1872,"y":-5419,"hint":"На крыше круглого здания. Отсканируй для причёски Джейсона.","photo":{"group":1,"key":"magazine-036"}},{"id":"magazine-034","n":"Square Goatee (Джейсон)","a":"Route 1, Key Lento","s":"Журналы стиля (WAiNK)","x":-2169,"y":-5285,"hint":"На кровати в трейлере. Открывает форму бороды для Джейсона.","photo":{"group":0,"key":"magazine-034"}},{"id":"magazine-082","n":"Gothic Garnet (макияж Лусии)","a":"Hamlet","s":"Журналы стиля (WAiNK)","x":-2628,"y":-3469,"hint":"Вход прямо напротив полицейского участка. Журнал открывает макияж Лусии.","photo":{"group":2,"key":"magazine-082"}},{"id":"magazine-051","n":"Backyard Wrestler Belt \u0026 Luchadora","a":"Hamlet","s":"Журналы стиля (WAiNK)","x":-2820,"y":-3350,"hint":"На диване у флага B.A.M.","photo":{"group":1,"key":"magazine-051"}},{"id":"magazine-074","n":"Ear Web Buzz Cut (Лусия)","a":"Hamlet","s":"Журналы стиля (WAiNK)","x":-2804,"y":-3322,"hint":"На журнальном столике.","photo":{"group":2,"key":"magazine-074"}},{"id":"style-magazine-017","n":"Green-Red Triangle Buzz Cut (Джейсон)","a":"Leonida","s":"Журналы стиля (WAiNK)","x":-1828,"y":-2445,"hint":"По лестнице у Mrs B’s. В подсказках стороны разнятся, сверяйся со снимком.","photo":{"group":4,"key":"style-magazine-017"}},{"id":"style-magazine-016","n":"Walrus Mustache (Джейсон)","a":"Tequesta, Vice City","s":"Журналы стиля (WAiNK)","x":-1222,"y":-1443,"hint":"Поднимись на лифте на террасу Eternity Apartments. Журнал на приподнятой деревянной площадке.","photo":{"group":4,"key":"style-magazine-016"}},{"id":"magazine-080","n":"Light Blonde Wavy Spikes (Джейсон)","a":"Catalan Key","s":"Журналы стиля (WAiNK)","x":-338,"y":-2588,"hint":"На кровати у бассейна.","photo":{"group":2,"key":"magazine-080"}},{"id":"magazine-064","n":"Humanatee \u0026 Seductive Mermaid","a":"Vice-Dale County","s":"Журналы стиля (WAiNK)","x":187,"y":-1650,"hint":"В здании со статуями русалок. Обойди здание до двери.","photo":{"group":1,"key":"magazine-064"}},{"id":"style-magazine-012","n":"Spiky Bun \u0026 Framing (Лусия)","a":"Ocean Beach, Vice Beach","s":"Журналы стиля (WAiNK)","x":1756,"y":-203,"hint":"Крыша небоскрёба Annabelle. Вход к лифту через белую дверь со стороны Томпсон-авеню.","photo":{"group":4,"key":"style-magazine-012"}},{"id":"style-magazine-002","n":"Orange Purple Neon Cat Eye (макияж Лусии)","a":"Ocean Beach, Vice Beach","s":"Журналы стиля (WAiNK)","x":1461,"y":119,"hint":"Поднимись на южном лифте справа в лобби. Через выход на крышу направо, дальше к грилю. Журнал на деревянном шкафчике рядом с пакетом.","photo":{"group":4,"key":"style-magazine-002"}},{"id":"style-magazine-019","n":"Blonde-Brown Side Part Curtains (Джейсон)","a":"Thompson Ave, Ocean Beach, Vice Beach","s":"Журналы стиля (WAiNK)","x":1709,"y":1045,"hint":"На крыше отеля Emerald у бассейна. Зайди через главный вход и поднимись на лифте.","photo":{"group":5,"key":"style-magazine-019"}},{"id":"style-magazine-004","n":"Pixie Cut (Лусия)","a":"Washington Beach, Vice Beach","s":"Журналы стиля (WAiNK)","x":1955,"y":1817,"hint":"Спустись с крыши к террасе с маленьким бассейном.","photo":{"group":4,"key":"style-magazine-004"}},{"id":"magazine-111","n":"Vice City Monster Sculpture","a":"Washington Beach, Vice Beach","s":"Журналы стиля (WAiNK)","x":1290,"y":2731,"hint":"На земле за скульптурой Neptune Rises, под опорой моста, у белого стула и сумки.","photo":{"group":2,"key":"magazine-111"}},{"id":"magazine-089","n":"Van Dyke (Джейсон)","a":"Vice Decor District, Vice City","s":"Журналы стиля (WAiNK)","x":-245,"y":2183,"hint":"В центре торгового комплекса у круглого сооружения с лестницами.","photo":{"group":2,"key":"magazine-089"}},{"id":"magazine-085","n":"Floral Bun \u0026 Wavy Framing (Лусия)","a":"Vice Decor District, Vice City","s":"Журналы стиля (WAiNK)","x":-235,"y":2029,"hint":"У двери, похожей на гаражную, с южной стороны группы зданий под шоссе.","photo":{"group":2,"key":"magazine-085"}},{"id":"magazine-060","n":"Tiger Eyes (макияж Лусии)","a":"Stockyard, Vice City","s":"Журналы стиля (WAiNK)","x":-467,"y":1816,"hint":"В кабинете на втором этаже склада.","photo":{"group":1,"key":"magazine-060"}},{"id":"style-magazine-009","n":"Rainbow Leopard Buzz Cut (Джейсон)","a":"Bayside, Vice City","s":"Журналы стиля (WAiNK)","x":-289,"y":1109,"hint":"Журнал с причёской для Джейсона. Сверяйся со снимком.","photo":{"group":4,"key":"style-magazine-009"}},{"id":"style-magazine-013","n":"Rose High Twin Buns (Лусия)","a":"La Perle, Vice City","s":"Журналы стиля (WAiNK)","x":-970,"y":1508,"hint":"Первый этаж, квартира №5, северная комната.","photo":{"group":4,"key":"style-magazine-013"}},{"id":"style-magazine-020","n":"80s Pop Shimmer (макияж Лусии)","a":"NW 16th St, Balsero, Vice City","s":"Журналы стиля (WAiNK)","x":-1620,"y":455,"hint":"Журнал с макияжем для Лусии. Сверяйся со снимком и меткой.","photo":{"group":5,"key":"style-magazine-020"}},{"id":"style-magazine-006","n":"Rose Buzz Cut (Джейсон)","a":"Salton, Vice City","s":"Журналы стиля (WAiNK)","x":-2646.9,"y":460,"hint":"На журнальном столике. Отсканируй через WAiNK.","photo":{"group":4,"key":"style-magazine-006"}},{"id":"style-magazine-005","n":"Lumberjack (Джейсон)","a":"Balsero, Vice City","s":"Журналы стиля (WAiNK)","x":-2620,"y":655,"hint":"На диване в трейлере. Даёт стиль бороды Джейсону.","photo":{"group":4,"key":"style-magazine-005"}},{"id":"magazine-071","n":"Diamond Adorned Pink Cat Eye (макияж Лусии)","a":"Belville","s":"Журналы стиля (WAiNK)","x":-1568,"y":2950,"hint":"Журнал открывает макияж Diamond Adorned Pink Cat Eye для Лусии. Ориентируйся по снимку.","photo":{"group":2,"key":"magazine-071"}},{"id":"style-magazine-015","n":"Men from Mars \u0026 Women from Venus","a":"Ambrosia","s":"Журналы стиля (WAiNK)","x":-3199,"y":4092,"hint":"В саду перед домом с космическим кораблём.","photo":{"group":4,"key":"style-magazine-015"}},{"id":"magazine-066","n":"Even Death Can't Part Us \u0026 One Life, One Love","a":"Lummox County","s":"Журналы стиля (WAiNK)","x":-2666,"y":6555,"hint":"Рядом с кроватью в лагере влюблённых.","photo":{"group":1,"key":"magazine-066"}},{"id":"magazine-096","n":"Wandering Cowboy \u0026 Wandering Cowgirl","a":"Lummox County","s":"Журналы стиля (WAiNK)","x":-3980,"y":8451,"hint":"На скамье в заброшенной церкви. Вход заколочен; осмотри баррикаду у передней двери.","photo":{"group":2,"key":"magazine-096"}},{"id":"magazine-073","n":"Beached Cargo","a":"Lummox County","s":"Журналы стиля (WAiNK)","x":-5293.1,"y":8084.3,"hint":"На полу внутри контейнера.","photo":{"group":2,"key":"magazine-073"}},{"id":"style-magazine-010","n":"Zombie Deer","a":"Yorktown","s":"Журналы стиля (WAiNK)","x":-5707.8,"y":6791.4,"hint":"В заброшенном магазине. Чтобы он открылся, несколько раз найди вечером чёрного кота в Грейсоне, пропуская между встречами несколько игровых дней.","photo":{"group":4,"key":"style-magazine-010"}},{"id":"style-magazine-018","n":"Fairyland Forest Gnome","a":"Lummox County","s":"Журналы стиля (WAiNK)","x":-5433,"y":6512,"hint":"Журнал с рисунком для татуировки. Сверяйся со снимком.","photo":{"group":4,"key":"style-magazine-018"}},{"id":"magazine-055","n":"Graffiti Point","a":"Lummox County","s":"Журналы стиля (WAiNK)","x":-4251,"y":6548,"hint":"На верхушке вышки.","photo":{"group":1,"key":"magazine-055"}},{"id":"magazine-086","n":"The Tower Tarot \u0026 The High Priestess Tarot","a":"Kelly County","s":"Журналы стиля (WAiNK)","x":-4423,"y":5356,"hint":"В нижней части обсерватории, на матрасе.","photo":{"group":2,"key":"magazine-086"}},{"id":"magazine-047","n":"Tee'd Off Dino","a":"Kelly County","s":"Журналы стиля (WAiNK)","x":-4499,"y":3842,"hint":"На столе в лагере.","photo":{"group":1,"key":"magazine-047"}},{"id":"magazine-078","n":"The Bridge to Enlightenment","a":"Historic Route 628, Kelly County","s":"Журналы стиля (WAiNK)","x":-5088,"y":3889,"hint":"Перед жёлтой палаткой.","photo":{"group":2,"key":"magazine-078"}},{"id":"magazine-083","n":"Lilac-Brown 90s Beachy Waves (Лусия)","a":"Historic Route 628, Kelly County","s":"Журналы стиля (WAiNK)","x":-5312,"y":3462,"hint":"На земле у складного стула возле бассейна мотеля.","photo":{"group":2,"key":"magazine-083"}},{"id":"magazine-031","n":"Home Street Home","a":"Port Gellhorn","s":"Журналы стиля (WAiNK)","x":-6000,"y":3322,"hint":"Отсканируй через WAiNK, чтобы открыть татуировку.","photo":{"group":0,"key":"magazine-031"}},{"id":"style-magazine-003","n":"Blue Smoky (макияж Лусии)","a":"Port Gellhorn","s":"Журналы стиля (WAiNK)","x":-6131,"y":4381,"hint":"На полу у бассейна.","photo":{"group":4,"key":"style-magazine-003"}},{"id":"magazine-042","n":"Circles of Hell Skull","a":"Port Gellhorn","s":"Журналы стиля (WAiNK)","x":-6342,"y":4369,"hint":"Прямо за гаражом.","photo":{"group":1,"key":"magazine-042"}},{"id":"style-magazine-014","n":"Platinum Undercut Mullet (Джейсон)","a":"Port Gellhorn","s":"Журналы стиля (WAiNK)","x":-6974,"y":3743,"hint":"Журнал с причёской для Джейсона. Сверяйся со снимком.","photo":{"group":4,"key":"style-magazine-014"}},{"id":"magazine-044","n":"Glide or Die Hovercraft","a":"Kelly County","s":"Журналы стиля (WAiNK)","x":-9083,"y":1818,"hint":"В лагере возле разбившегося судна на воздушной подушке.","photo":{"group":1,"key":"magazine-044"}},{"id":"magazine-053","n":"High Bun \u0026 MyMy Clip (Лусия)","a":"Capri","s":"Журналы стиля (WAiNK)","x":-7357,"y":289,"hint":"На стуле наверху. Поднимись по ступеням; этаж в подсказках называют вторым или третьим.","photo":{"group":1,"key":"magazine-053"}}],"km":53.02772169931341,"cuts":[0,45],"tiles":[{"x":-50,"y":-30,"group":0},{"x":50,"y":-30,"group":0},{"x":150,"y":-30,"group":0},{"x":250,"y":-30,"group":0},{"x":350,"y":-30,"group":1},{"x":450,"y":-30,"group":1},{"x":550,"y":-30,"group":1},{"x":650,"y":-30,"group":1},{"x":750,"y":-30,"group":2},{"x":850,"y":-30,"group":2},{"x":950,"y":-30,"group":2},{"x":1050,"y":-30,"group":2},{"x":1150,"y":-30,"group":3},{"x":-50,"y":70,"group":0},{"x":50,"y":70,"group":0},{"x":150,"y":70,"group":0},{"x":250,"y":70,"group":0},{"x":350,"y":70,"group":1},{"x":450,"y":70,"group":1},{"x":550,"y":70,"group":1},{"x":650,"y":70,"group":1},{"x":750,"y":70,"group":2},{"x":850,"y":70,"group":2},{"x":950,"y":70,"group":2},{"x":1050,"y":70,"group":2},{"x":1150,"y":70,"group":3},{"x":-50,"y":170,"group":0},{"x":50,"y":170,"group":0},{"x":150,"y":170,"group":0},{"x":250,"y":170,"group":0},{"x":350,"y":170,"group":1},{"x":450,"y":170,"group":1},{"x":550,"y":170,"group":1},{"x":650,"y":170,"group":1},{"x":750,"y":170,"group":2},{"x":850,"y":170,"group":2},{"x":950,"y":170,"group":2},{"x":1050,"y":170,"group":2},{"x":1150,"y":170,"group":3},{"x":-50,"y":270,"group":0},{"x":50,"y":270,"group":0},{"x":150,"y":270,"group":0},{"x":250,"y":270,"group":0},{"x":350,"y":270,"group":1},{"x":450,"y":270,"group":1},{"x":550,"y":270,"group":1},{"x":650,"y":270,"group":1},{"x":750,"y":270,"group":2},{"x":850,"y":270,"group":2},{"x":950,"y":270,"group":2},{"x":1050,"y":270,"group":2},{"x":1150,"y":270,"group":3},{"x":-50,"y":370,"group":0},{"x":50,"y":370,"group":0},{"x":150,"y":370,"group":0},{"x":250,"y":370,"group":0},{"x":350,"y":370,"group":1},{"x":450,"y":370,"group":1},{"x":550,"y":370,"group":1},{"x":650,"y":370,"group":1},{"x":750,"y":370,"group":2},{"x":850,"y":370,"group":2},{"x":950,"y":370,"group":2},{"x":1050,"y":370,"group":2},{"x":1150,"y":370,"group":3},{"x":-50,"y":470,"group":0},{"x":50,"y":470,"group":0},{"x":150,"y":470,"group":0},{"x":250,"y":470,"group":0},{"x":350,"y":470,"group":1},{"x":450,"y":470,"group":1},{"x":550,"y":470,"group":1},{"x":650,"y":470,"group":1},{"x":750,"y":470,"group":2},{"x":850,"y":470,"group":2},{"x":950,"y":470,"group":2},{"x":1050,"y":470,"group":2},{"x":1150,"y":470,"group":3},{"x":-50,"y":570,"group":4},{"x":50,"y":570,"group":4},{"x":150,"y":570,"group":4},{"x":250,"y":570,"group":4},{"x":350,"y":570,"group":5},{"x":450,"y":570,"group":5},{"x":550,"y":570,"group":5},{"x":650,"y":570,"group":5},{"x":750,"y":570,"group":6},{"x":850,"y":570,"group":6},{"x":950,"y":570,"group":6},{"x":1050,"y":570,"group":6},{"x":1150,"y":570,"group":7},{"x":-50,"y":670,"group":4},{"x":50,"y":670,"group":4},{"x":150,"y":670,"group":4},{"x":250,"y":670,"group":4},{"x":350,"y":670,"group":5},{"x":450,"y":670,"group":5},{"x":550,"y":670,"group":5},{"x":650,"y":670,"group":5},{"x":750,"y":670,"group":6},{"x":850,"y":670,"group":6},{"x":950,"y":670,"group":6},{"x":1050,"y":670,"group":6},{"x":1150,"y":670,"group":7},{"x":-50,"y":770,"group":4},{"x":50,"y":770,"group":4},{"x":150,"y":770,"group":4},{"x":250,"y":770,"group":4},{"x":350,"y":770,"group":5},{"x":450,"y":770,"group":5},{"x":550,"y":770,"group":5},{"x":650,"y":770,"group":5},{"x":750,"y":770,"group":6},{"x":850,"y":770,"group":6},{"x":950,"y":770,"group":6},{"x":1050,"y":770,"group":6},{"x":1150,"y":770,"group":7},{"x":-50,"y":870,"group":4},{"x":50,"y":870,"group":4},{"x":150,"y":870,"group":4},{"x":250,"y":870,"group":4},{"x":350,"y":870,"group":5},{"x":450,"y":870,"group":5},{"x":550,"y":870,"group":5},{"x":650,"y":870,"group":5},{"x":750,"y":870,"group":6},{"x":850,"y":870,"group":6},{"x":950,"y":870,"group":6},{"x":1050,"y":870,"group":6},{"x":1150,"y":870,"group":7},{"x":-50,"y":970,"group":4},{"x":50,"y":970,"group":4},{"x":150,"y":970,"group":4},{"x":250,"y":970,"group":4},{"x":350,"y":970,"group":5},{"x":450,"y":970,"group":5},{"x":550,"y":970,"group":5},{"x":650,"y":970,"group":5},{"x":750,"y":970,"group":6},{"x":850,"y":970,"group":6},{"x":950,"y":970,"group":6},{"x":1050,"y":970,"group":6},{"x":1150,"y":970,"group":7},{"x":-50,"y":1070,"group":4},{"x":50,"y":1070,"group":4},{"x":150,"y":1070,"group":4},{"x":250,"y":1070,"group":4},{"x":350,"y":1070,"group":5},{"x":450,"y":1070,"group":5},{"x":550,"y":1070,"group":5},{"x":650,"y":1070,"group":5},{"x":750,"y":1070,"group":6},{"x":850,"y":1070,"group":6},{"x":950,"y":1070,"group":6},{"x":1050,"y":1070,"group":6},{"x":1150,"y":1070,"group":7},{"x":-50,"y":1170,"group":8},{"x":50,"y":1170,"group":8},{"x":150,"y":1170,"group":8},{"x":250,"y":1170,"group":8},{"x":350,"y":1170,"group":9},{"x":450,"y":1170,"group":9},{"x":550,"y":1170,"group":9},{"x":650,"y":1170,"group":9},{"x":750,"y":1170,"group":10},{"x":850,"y":1170,"group":10},{"x":950,"y":1170,"group":10},{"x":1050,"y":1170,"group":10},{"x":1150,"y":1170,"group":11},{"x":-50,"y":1270,"group":8},{"x":50,"y":1270,"group":8},{"x":150,"y":1270,"group":8},{"x":250,"y":1270,"group":8},{"x":350,"y":1270,"group":9},{"x":450,"y":1270,"group":9},{"x":550,"y":1270,"group":9},{"x":650,"y":1270,"group":9},{"x":750,"y":1270,"group":10},{"x":850,"y":1270,"group":10},{"x":950,"y":1270,"group":10},{"x":1050,"y":1270,"group":10},{"x":1150,"y":1270,"group":11},{"x":-50,"y":1370,"group":8},{"x":50,"y":1370,"group":8},{"x":150,"y":1370,"group":8},{"x":250,"y":1370,"group":8},{"x":350,"y":1370,"group":9},{"x":450,"y":1370,"group":9},{"x":550,"y":1370,"group":9},{"x":650,"y":1370,"group":9},{"x":750,"y":1370,"group":10},{"x":850,"y":1370,"group":10},{"x":950,"y":1370,"group":10},{"x":1050,"y":1370,"group":10},{"x":1150,"y":1370,"group":11},{"x":-50,"y":1470,"group":8},{"x":50,"y":1470,"group":8},{"x":150,"y":1470,"group":8},{"x":250,"y":1470,"group":8},{"x":350,"y":1470,"group":9},{"x":450,"y":1470,"group":9},{"x":550,"y":1470,"group":9},{"x":650,"y":1470,"group":9},{"x":750,"y":1470,"group":10},{"x":850,"y":1470,"group":10},{"x":950,"y":1470,"group":10},{"x":1050,"y":1470,"group":10},{"x":1150,"y":1470,"group":11},{"x":-50,"y":1570,"group":8},{"x":50,"y":1570,"group":8},{"x":150,"y":1570,"group":8},{"x":250,"y":1570,"group":8},{"x":350,"y":1570,"group":9},{"x":450,"y":1570,"group":9},{"x":550,"y":1570,"group":9},{"x":650,"y":1570,"group":9},{"x":750,"y":1570,"group":10},{"x":850,"y":1570,"group":10},{"x":950,"y":1570,"group":10},{"x":1050,"y":1570,"group":10},{"x":1150,"y":1570,"group":11},{"x":-50,"y":1670,"group":8},{"x":50,"y":1670,"group":8},{"x":150,"y":1670,"group":8},{"x":250,"y":1670,"group":8},{"x":350,"y":1670,"group":9},{"x":450,"y":1670,"group":9},{"x":550,"y":1670,"group":9},{"x":650,"y":1670,"group":9},{"x":750,"y":1670,"group":10},{"x":850,"y":1670,"group":10},{"x":950,"y":1670,"group":10},{"x":1050,"y":1670,"group":10},{"x":1150,"y":1670,"group":11},{"x":-50,"y":-130,"group":12},{"x":50,"y":-130,"group":12},{"x":150,"y":-130,"group":12},{"x":250,"y":-130,"group":12},{"x":350,"y":-130,"group":12},{"x":450,"y":-130,"group":12},{"x":550,"y":-130,"group":12},{"x":650,"y":-130,"group":12},{"x":750,"y":-130,"group":12},{"x":850,"y":-130,"group":12},{"x":950,"y":-130,"group":12},{"x":1050,"y":-130,"group":12},{"x":1150,"y":-130,"group":12},{"x":-50,"y":-230,"group":13},{"x":50,"y":-230,"group":13},{"x":150,"y":-230,"group":13},{"x":250,"y":-230,"group":13},{"x":350,"y":-230,"group":13},{"x":450,"y":-230,"group":13},{"x":550,"y":-230,"group":13},{"x":650,"y":-230,"group":13},{"x":750,"y":-230,"group":13},{"x":850,"y":-230,"group":13},{"x":950,"y":-230,"group":13},{"x":1050,"y":-230,"group":13},{"x":1150,"y":-230,"group":13}]};</script>
+<script>'use strict';
+const raw=window.ROUTE,$=id=>document.getElementById(id), map=$('map'), ns='http://www.w3.org/2000/svg';
+const pt=p=>[(p.x+9500)/10,(8700-p.y)/10];
+const txt=(e,t)=>{e.textContent=t;return e}, html=(tag,t='')=>txt(document.createElement(tag),t);
+function svg(tag,attr,into){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);into.append(e);return e}
+function btn(label,fn,primary=false){const e=html('button',label);e.type='button';e.className='btn'+(primary?' primary':'');e.onclick=fn;return e}
+const key='gta6-style-magazines-progress-v1', loaded=new Map(), photoLoads=new Map();
+window.COLLECTION_PHOTOS=Object.create(null);
+window.CARD_TILES={};
+const tileLoads=new Map();
+function requestTiles(group){
+ if(tileLoads.has(group))return;
+ const el=html('script'); el.src='tile-'+group+'.js';
+ tileLoads.set(group,el);
+ el.onload=()=>{el.remove();tiles()};
+ el.onerror=()=>{tileLoads.delete(group);el.remove()};
+ document.head.append(el);
+}
+function photoFor(ref){
+ if(typeof ref==='string')return Promise.resolve(ref);
+ if(!ref)return Promise.reject(Error('Нет фото'));
+ const {group,key}=ref;if(window.COLLECTION_PHOTOS[key])return Promise.resolve(window.COLLECTION_PHOTOS[key]);
+ if(!photoLoads.has(group))photoLoads.set(group,new Promise((resolve,reject)=>{
+  const e=html('script');e.src='reading-photos-'+group+'.js';
+  e.onload=()=>{e.remove();resolve()};e.onerror=()=>{photoLoads.delete(group);e.remove();reject(Error('Нет фото'))};document.head.append(e)
+ }));
+ return photoLoads.get(group).then(()=>{if(!window.COLLECTION_PHOTOS[key])throw Error('Нет фото');return window.COLLECTION_PHOTOS[key]});
+}
+$('hide-photo').onclick=()=>$('photo-dialog').close();
+$('photo-dialog').onclick=e=>{if(e.target===$('photo-dialog'))$('photo-dialog').close()};
+let done=new Set(), rev=false, p=raw.data.slice(), cuts=raw.cuts.slice(), chosen=0, vb=[0,0,1200,1700], suppress=false, renderedDetail='';
+try{done=new Set(JSON.parse(localStorage.getItem(key)??'[]').filter(i=>raw.data.some(x=>x.id===i)))}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify([...done]))}catch{}};
+const resumeKey=key+'-selected';
+function rememberSelection(){
+ try{localStorage.setItem(resumeKey,p[chosen].id)}catch{}
+}
+function resumeIndex(){
+ let saved=null;
+ try{saved=localStorage.getItem(resumeKey)}catch{}
+ const last=p.findIndex(card=>card.id===saved), start=Math.max(0,last);
+ for(let offset=0;offset<p.length;offset++){
+  const i=(start+offset)%p.length;
+  if(!done.has(p[i].id))return i;
+ }
+ return start;
+}
+function bands(){}
+function lim(){return [0,p.length]}
+function box(v){
+ const [x,y,w,h]=v, r=map.getBoundingClientRect(), ratio=r.width/r.height;
+ const a=ratio>0?Math.max(w,h*ratio):w,b=ratio>0?Math.max(h,w/ratio):h;
+ vb=[x+(w-a)/2,y+(h-b)/2,a,b];map.setAttribute('viewBox',vb.join(' '));tiles();
+}
+function tilePlan(box){
+ const [x,y,a,b]=box,r=map.getBoundingClientRect();
+ return Math.min(r.width/a,r.height/b)<1.8?[]:raw.tiles.filter(t=>t.x<x+a+50&&t.y<y+b+50&&t.x+150>x&&t.y+150>y);
+}
+function tiles(){
+ const layer=$('detailtiles'), wanted=new Set(), plan=tilePlan(vb);
+ for(const t of plan){const k=t.x+','+t.y;wanted.add(k);if(window.CARD_TILES[k]){if(!loaded.has(k))loaded.set(k,svg('image',{x:t.x,y:t.y,width:100,height:100,href:window.CARD_TILES[k]},layer));}else requestTiles(t.group)}
+ for(const [k,e] of loaded)if(!wanted.has(k)){e.remove();loaded.delete(k)}
+
+}
+function fit(a){
+ if(!a.length)return;const xy=a.map(pt),xs=xy.map(v=>v[0]),ys=xy.map(v=>v[1]),l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys),w=Math.max(r-l,30)*1.3,h=Math.max(b-t,30)*1.3;
+ box([(l+r-w)/2,(t+b-h)/2,w,h]);
+}
+function zoom(f,c){
+ const [x,y,w,h]=vb,r=map.getBoundingClientRect();
+ if(f<1&&Math.min(r.width/w,r.height/h)/f>13||w*f>4000||h*f>4000)return;
+ const [px,py]=c||[x+w/2,y+h/2];box([px+(x-px)*f,py+(y-py)*f,w*f,h*f]);drawMap();
+}
+function coord(x,y){const o=map.createSVGPoint();o.x=x;o.y=y;const q=o.matrixTransform(map.getScreenCTM().inverse());return [q.x,q.y]}
+function view(){const [a,b]=lim();if(a===0&&b===p.length)box([-40,-125,1280,1855]);else fit(p.slice(Math.max(0,a-1),b));}
+function focusPin(i){
+ const [x,y]=pt(p[i]);box([x-42,y-39,84,78]);
+}
+function set(i,focus=true){
+ chosen=i;rememberSelection();if(new URLSearchParams(location.search).has('style')){const u=new URL(location.href);u.searchParams.delete('style');history.replaceState(null,'',u);}
+ if(focus)focusPin(i);
+ render();
+}
+function toggle(i){const id=p[i].id;done.has(id)?done.delete(id):done.add(id);save();render()}
+function activeRoute(){
+ const cat=$('card-set-filter')?.value;
+ return p.map((q,i)=>i).filter(i=>!cat||p[i].s===cat);
+}
+function routeNeighbor(i,step){
+ const route=activeRoute(), index=route.indexOf(i);
+ return index<0?undefined:route[index+step];
+}
+function drawMap(){
+ const [a,b]=lim(), paths=$('paths'), pins=$('pins');paths.replaceChildren();pins.replaceChildren();
+ const r=map.getBoundingClientRect(), unit=vb[2]/Math.max(r.width,100);
+ const route=activeRoute();let d='';for(let l=1;l<route.length;l++)d+='M'+pt(p[route[l-1]]).join(',')+'L'+pt(p[route[l]]).join(',');
+ if(d)for(const [color,w] of [['#fff',5],['#0072e3',2.7]])svg('path',{d,fill:'none',stroke:color,'stroke-width':w,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'},paths);
+ for(const i of route){
+  const q=p[i],f=done.has(q.id),current=i===chosen;if(f&&$('hide').checked&&!current)continue;
+  const [ax,y]=pt(q),x=ax+(q.approx?unit*13*q.offset:0),g=svg('g',{},pins);
+  if(q.approx)svg('line',{x1:ax,y1:y,x2:x,y2:y,stroke:'#ffe0ab','stroke-width':1.4,'stroke-dasharray':'2 2','vector-effect':'non-scaling-stroke'},g);
+  const c=svg('circle',{cx:x,cy:y,r:unit*(current?7:4.2),fill:current?'#f06736':f?'#657484':q.approx?'#bb873e':'#006bd6',stroke:'#fff','stroke-width':current?2.3:1.6,'vector-effect':'non-scaling-stroke'},g);
+  c.onclick=()=>{if(!suppress)set(i,false)};svg('title',{},c).textContent='#'+(i+1)+' '+q.n;
+  if(current){svg('text',{x:x+unit*10,y:y-unit*8,fill:'#fff',stroke:'#243345','stroke-width':unit*3,'paint-order':'stroke', 'font-size':unit*15,'font-weight':'bold','pointer-events':'none'},g).textContent=i+1;}
+ }
+}
+function drawDetail(){
+ const p0=p[chosen], info=$('detail');const id=p0.id+':'+chosen+':'+done.has(p0.id)+':'+($('card-set-filter')?.value||'');
+ if(id===renderedDetail)return;renderedDetail=id;info.replaceChildren();
+ const tag=html('span','Журнал '+(chosen+1)+' из '+p.length);tag.className='tag';
+ const meta=html('p',[p0.s,p0.a].filter(Boolean).join(' · '));meta.className='meta';
+ info.append(tag,html('h2',p0.n),meta);
+ 
+ const pic=html('button');pic.type='button';pic.className='photo';pic.setAttribute('aria-label','Увеличить фото подсказки');
+ const img=html('img');img.alt=p0.approx?'Фото ориентира рядом':'Скриншот места: '+p0.n;img.decoding='async';pic.append(img);
+ const wait=html('span','Загружаю снимок…');wait.className='bad';pic.append(wait);pic.disabled=true;
+ const failed=()=>{if(pic.isConnected){wait.textContent='Не удалось загрузить фото';if(!wait.isConnected)pic.append(wait);pic.disabled=true}};
+ img.onload=()=>{wait.remove();pic.disabled=false};
+ img.onerror=failed;
+ if(p0.photo)photoFor(p0.photo).then(url=>{if(pic.isConnected)img.src=url},failed);
+ pic.onclick=()=>{const big=$('large-photo');big.src=img.src;big.alt=img.alt;$('photo-dialog').showModal()};
+ const hint=html('div');hint.className='hint';
+ if(p0.hint)hint.append(html('span','Где искать'),html('p',p0.hint));
+ const nav=html('div');nav.className='detail-actions';
+ const back=routeNeighbor(chosen,-1);const prev=btn('←',()=>{if(back!==undefined)set(back)});prev.disabled=back===undefined;prev.setAttribute('aria-label','Предыдущее издание');
+ const forward=routeNeighbor(chosen,1);const next=btn('Дальше →',()=>{if(forward!==undefined)set(forward)});next.disabled=forward===undefined;
+ nav.append(prev,next,btn(done.has(p0.id)?'✓ Отмечено':'Отметить',()=>toggle(chosen),true));
+ if(p0.photo)info.append(pic);if(p0.hint)info.append(hint);info.append(nav);
+}
+function drawList(){
+ const [a,b]=lim(), filter=$('query').value.toLowerCase().trim(), hide=$('hide').checked, list=$('list'), kept=[];
+ for(let i=filter?0:a;i<(filter?p.length:b);i++){
+  const q=p[i],f=done.has(q.id);if(hide&&f||!(q.n+' '+q.s+' '+q.a+' '+(i+1)).toLowerCase().includes(filter))continue;
+  const row=html('div');row.className='row'+(i===chosen?' sel':'')+(f?' done':'');
+  const ck=html('input');ck.type='checkbox';ck.checked=f;ck.setAttribute('aria-label','Отметить точку №'+(i+1));ck.onchange=()=>toggle(i);
+  const t=html('button'), title=html('strong');title.append(html('b',String(i+1).padStart(3,'0')),document.createTextNode(q.n));
+  t.type='button';t.append(title,html('small',[q.s,q.a].filter(Boolean).join(' · ')));t.onclick=()=>set(i);row.append(ck,t);kept.push(row)
+ }
+ list.replaceChildren(...(kept.length?kept:[html('p','Журналы не найдены.')]));
+}
+function render(){txt($('pct'),done.size+' из '+p.length);$('progress').value=done.size;drawMap();drawDetail();drawList()}
+$('query').oninput=drawList;$('hide').onchange=render;
+
+$('plus').onclick=()=>zoom(.67);$('minus').onclick=()=>zoom(1.5);$('fit').onclick=()=>{focusPin(chosen);drawMap()};
+$('overview').onclick=()=>{view();render()};window.addEventListener('resize',()=>{box(vb);drawMap()});
+map.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?.77:1.3,coord(e.clientX,e.clientY))},{passive:false});
+let drag=null;
+map.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};suppress=false});
+map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const d=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);if(!suppress&&d<4)return;suppress=true;map.setPointerCapture(e.pointerId);const q=coord(drag.x,drag.y),r=coord(e.clientX,e.clientY);box([vb[0]+q[0]-r[0],vb[1]+q[1]-r[1],vb[2],vb[3]]);drag.x=e.clientX;drag.y=e.clientY});
+for(const k of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(k,()=>{drag=null;setTimeout(()=>suppress=false,0)});
+bands();
+const sharedIndex=Number(new URLSearchParams(location.search).get('style'))-1;
+chosen=Number.isInteger(sharedIndex)&&sharedIndex>=0&&sharedIndex<p.length?sharedIndex:resumeIndex();
+rememberSelection();
+if(chosen>0)focusPin(chosen);else view();
+render();
+const list=$('list'), selectedRow=list.querySelector('.row.sel');
+if(selectedRow&&list.scrollHeight>list.clientHeight){
+ list.scrollTop+=selectedRow.getBoundingClientRect().top-list.getBoundingClientRect().top;
+}
+</script><script>
+(() => {
+  const input = $('query'), hide = $('hide'), list = $('list');
+  const select = html('select'); select.id = 'card-set-filter';
+  select.setAttribute('aria-label','Тип издания');
+  select.append(new Option('Все издания',''));
+  [...new Set(p.map(x=>x.s).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru')).forEach(s=>select.add(new Option(s,s)));
+  const summary=html('output');summary.setAttribute('aria-live','polite');summary.id='card-results';
+  const controls=html('div');controls.className='set-filter-line styles-subfilter';controls.hidden=true;controls.style.display='none';controls.append(select,summary);input.after(controls);
+  const css=html('style');css.textContent='.set-filter-line{display:flex;gap:8px;align-items:center;margin-top:8px}.set-filter-line select{flex:1;min-width:0;background:#191d25;color:#e4e9f1;border:1px solid #444d5c;border-radius:9px;padding:7px 8px;font:inherit;font-size:12px}.set-filter-line output{white-space:nowrap;color:#b9c3cf;font-size:12px}.card-empty{padding:10px 12px}.card-empty p{margin:0 0 7px}.card-empty button{font:inherit;font-size:13px;border:1px solid #687890;border-radius:8px;padding:6px 10px;color:#ebf4ff;background:#232c38}';document.head.append(css);
+  input.placeholder='Номер, название или район';input.setAttribute('aria-label','Поиск по номеру маршрута, названию или району');
+  const norm=s=>String(s||'').toLocaleLowerCase('ru').replace(/ё/g,'е').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const records=p.map(q=>norm([q.n,q.s,q.a].join(' ')));
+  drawList=function(){
+    const raw=input.value.trim(), exact=/^(?:[#№]\s*)?(\d+)$/.exec(raw), tokens=norm(raw).split(/\s+/).filter(Boolean), rows=document.createDocumentFragment();let count=0;
+    for(let i=0;i<p.length;i++){
+      const q=p[i],f=done.has(q.id);
+      if(hide.checked&&f||select.value&&q.s!==select.value||(exact?i+1!==Number(exact[1]):!tokens.every(t=>records[i].includes(t))))continue;
+      count++;
+      const row=html('div');row.className='row'+(i===chosen?' sel':'')+(f?' done':'');
+      const ck=html('input');ck.type='checkbox';ck.checked=f;ck.setAttribute('aria-label','Отметить: '+q.n);ck.onchange=()=>toggle(i);
+      const t=html('button'), title=html('strong');title.append(html('b',String(i+1).padStart(3,'0')),document.createTextNode(q.n));
+      t.type='button';if(i===chosen)t.setAttribute('aria-current','true');t.append(title,html('small',[q.s,q.a].filter(Boolean).join(' · ')));t.onclick=()=>set(i);row.append(ck,t);rows.append(row);
+    }
+    summary.textContent=count+' из '+p.length;
+    if(!count){const empty=html('div');empty.className='card-empty';const clear=html('button','Сбросить фильтры');clear.type='button';clear.onclick=()=>{input.value='';hide.checked=false;select.value='';render();input.focus()};empty.append(html('p','Журналы не найдены.'),clear);rows.append(empty)}
+    list.replaceChildren(rows);
+  };
+  select.onchange=()=>{
+   const ids=activeRoute();if(ids.length&&!ids.includes(chosen))set(ids[0],false);
+   view();render();
+  };input.oninput=drawList;drawList();
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const area = document.querySelector('.control-area');
+  if (!area || document.getElementById('atlas-progress-tools')) return;
+  const make = (tag, label) => {const e=document.createElement(tag); if(label)e.textContent=label;return e};
+  const button = (label, action) => {const b=make('button',label);b.type='button';b.addEventListener('click',action);return b};
+  const group=make('div');group.id='atlas-progress-tools';
+  group.style.cssText='display:flex;align-items:center;gap:.45rem;flex-wrap:wrap';
+  const backup=make('details'), summary=make('summary','Резервная копия');
+  summary.style.cssText='cursor:pointer;font-size:.82rem;padding:.45rem 0';
+  backup.append(summary);
+  const input=make('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
+  const status=make('div');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  status.style.cssText='position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;background:#172324;color:#fff;padding:.65rem 1rem;border:1px solid #728782;border-radius:12px;box-shadow:0 6px 25px #0008;font:500 14px/1.35 system-ui;max-width:min(90vw,450px);width:max-content;pointer-events:none;opacity:0';
+  document.body.append(status);
+  let timer;
+  function notify(s){clearTimeout(timer);status.textContent=s;status.style.opacity='1';timer=setTimeout(()=>{status.style.opacity='0';status.textContent=''},4400)}
+  const known=new Set(p.map(card=>card.id)), format='gta6-style-magazines-route-progress';
+  function goNext(){
+    const ids=activeRoute(), start=ids.indexOf(chosen);for(let n=1;n<=ids.length;n++){const i=ids[(start+n)%ids.length];if(!done.has(p[i].id)){set(i);return}}
+    notify('В выбранном разделе нет неотмеченных изданий.');
+  }
+  function exportFile(){
+    const now=new Date(), json={format,version:1,exportedAt:now.toISOString(),collected:p.filter(q=>done.has(q.id)).map(q=>q.id)};
+    const a=make('a'), url=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'}));
+    a.href=url;a.download='gta6-style-magazines-progress-'+now.toISOString().slice(0,10)+'.json';document.body.append(a);
+    a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    notify('Копия подготовлена к скачиванию.');
+  }
+  async function importFile(){
+    const file=input.files[0];input.value='';if(!file)return;
+    try{
+      if(file.size>128*1024)throw Error();
+      const j=JSON.parse(await file.text());
+      if(!j||j.format!==format||j.version!==1||!Array.isArray(j.collected)||j.collected.length>known.size||!j.collected.every(id=>known.has(id)))throw Error();
+      const added=[...new Set(j.collected)].filter(id=>!done.has(id));
+      if(!added.length){notify('Новых отметок нет. Ваш прогресс не изменился.');return}
+      added.forEach(id=>done.add(id));save();render();
+      notify('Добавлено отметок: '+added.length+'. Прежние сохранены.');
+    }catch{notify('Не удалось загрузить копию. Выберите JSON, сохранённый этой картой.')}
+  }
+  input.addEventListener('change',importFile);
+  backup.append(button('Скачать JSON',exportFile),button('Добавить из JSON',()=>input.click()),input);
+  group.append(button('Следующее неотмеченное',goNext),backup);area.append(group);
+})();
+
+</script><script>
+/* Route lens. Presentation only: coordinates, itinerary and saved progress stay untouched. */
+(() => {
+  'use strict';
+  const baseDraw = drawMap, layer = document.getElementById('paths');
+  const shell = map.parentElement, button = document.createElement('button');
+  let local = false, last = -1;
+  button.type = 'button';
+  button.className = 'gm-lens';
+  button.textContent = 'Ближние отрезки';
+  button.title = 'Показать только путь от предыдущей точки до следующей';
+  button.setAttribute('aria-pressed','false');
+  shell.append(button);
+  const css = document.createElement('style');
+  css.textContent = '.gm-lens{position:absolute;z-index:2;bottom:12px;left:12px;border:1px solid #53677d;border-radius:12px;background:#17222eef;color:#f1f7ff;padding:0 12px;min-height:44px;font:600 13px/1.2 system-ui;cursor:pointer;box-shadow:0 2px 9px #0005}.gm-lens:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border:1.5px solid currentColor;border-radius:50%}.gm-lens[aria-pressed=true]:before{background:#75e4c1;color:#75e4c1}.gm-lens:focus-visible,#map:focus-visible{outline:3px solid #ffca6c;outline-offset:-3px}';
+  document.head.append(css);
+  drawMap = function () {
+    if(local && last !== chosen) {
+      last = chosen;
+      fit([routeNeighbor(chosen,-1),chosen,routeNeighbor(chosen,1)].filter(i=>i!==undefined).map(i=>p[i]));
+    }
+    baseDraw();
+    if(!local) return;
+    layer.replaceChildren();
+    for(const i of [chosen, routeNeighbor(chosen,1)]){
+      if(i===undefined)continue; const prev=routeNeighbor(i,-1); if(prev===undefined)continue;
+      const d = 'M'+pt(p[prev]).join(',')+'L'+pt(p[i]).join(',');
+      for(const [color,width] of [['#122432',6],[i===chosen?'#f2f6ff':'#73edc4',3]]) {
+        const attrs = {d,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','vector-effect':'non-scaling-stroke','pointer-events':'none'};
+        if(i!==chosen) attrs['stroke-dasharray']='6 5';
+        svg('path',attrs,layer);
+      }
+    }
+  };
+  function mode(value, overview){
+    local = value; last = -1;
+    button.setAttribute('aria-pressed',String(local));
+    if(overview) view();
+    drawMap();
+  }
+  button.addEventListener('click',()=>mode(!local,local));
+  document.getElementById('overview').addEventListener('click',()=>{if(local) mode(false,true)});
+  map.setAttribute('tabindex','0');
+  map.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight');
+  map.setAttribute('aria-description','Стрелки влево и вправо выбирают предыдущую и следующую точку.');
+  map.addEventListener('keydown',e=>{
+    if(e.target!==map || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const step = e.key==='ArrowRight' ? 1 : e.key==='ArrowLeft' ? -1 : 0;
+    if(!step) return;
+    e.preventDefault();
+    const next=routeNeighbor(chosen,step);
+    if(next!==undefined)set(next);
+  });
+})();
+
+</script><script>
+(() => {
+  const panel = document.querySelector('.control-area');
+  const controls = panel?.querySelector('.controls');
+  const searchTools = panel?.querySelector('.set-filter-line');
+  const progressTools = document.getElementById('atlas-progress-tools');
+  const lens = document.querySelector('.gm-lens');
+  if (!controls || !searchTools || !progressTools || !lens) return;
+  const dialog = html('dialog');
+  dialog.id = 'atlas-tools';
+  dialog.setAttribute('aria-labelledby','atlas-tools-title');
+  const heading = html('h2','Инструменты');
+  heading.id = 'atlas-tools-title';
+  const close = btn('Закрыть',()=>dialog.close());
+  close.classList.add('atlas-close');
+  const filterLabel = html('label','Тип издания');
+  filterLabel.htmlFor='card-set-filter';
+  const status = html('p');
+  status.className='atlas-status';
+  status.setAttribute('aria-live','polite');
+  const trigger = btn('Инструменты',()=>{
+    copy.textContent='Ссылка на журнал';
+    dialog.showModal();
+  });
+  trigger.id='atlas-tools-open';
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.setAttribute('aria-controls',dialog.id);
+  const copy = btn('Ссылка на журнал',async()=>{
+    const u=new URL(location.href);
+    u.search='';u.searchParams.set('style',chosen+1);
+    try{await navigator.clipboard.writeText(u.href);copy.textContent='Ссылка скопирована';}
+    catch{window.prompt('Скопируй ссылку на журнал:',u.href);}
+  });
+  progressTools.querySelectorAll('button').forEach(button=>button.classList.add('btn'));
+  progressTools.firstElementChild?.addEventListener('click',()=>dialog.close());
+  lens.classList.add('btn');
+  lens.addEventListener('click',()=>dialog.close());
+  const actions=html('div');
+  actions.className='atlas-actions';
+  actions.append(lens,copy);
+  const hints=html('p','Эти журналы надо сканировать в WAiNK, а не читать.');
+  hints.className='atlas-hint';
+  dialog.append(heading,close,hints,progressTools,actions,status);
+  const live=document.querySelector('body > div[role="status"]');
+  if(live)new MutationObserver(()=>{status.textContent=live.textContent;}).observe(live,{subtree:true,characterData:true,childList:true});
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
+  document.body.append(dialog);
+  controls.append(trigger);
+  const query=document.getElementById('query');
+  query.placeholder='Поиск по номеру, названию или району';
+  query.setAttribute('aria-label','Поиск по журналам стиля');
+  query.title='Можно ввести номер, например #14';
+})();
+
+</script></body></html>
