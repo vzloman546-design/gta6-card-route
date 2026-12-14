@@ -97,7 +97,6 @@
 
 Пиктограммы меню: [игровые обозначения на карте GTABase](https://www.gtabase.com/gta-6/map/).
 
-### Значки карты
+### Значки меню
 
-- Ahol и дублоны: оригинальные текстуры Rockstar Games `blip_ambient_ahol` и `blip_ambient_collectible_doubloons`, [архив GTA VI Explorer](https://six.mics.dev/ui-art) (Xbox Series, 1.0.2.1).
-- Жёлтые ящики и контейнеры SCOOP: условные значки сайта. Отдельные игровые значки для этих разделов не подтверждены.
+Значки стрит-арта Ahol, золотых дублонов, сокровищ Кентона, жёлтых ящиков и контейнеров SCOOP взяты из [GTA6 MAP.IO](https://gta6map.io/ru). Маршруты и данные коллекций при этом не менялись.
