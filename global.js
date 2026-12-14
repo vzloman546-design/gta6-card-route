@@ -262,7 +262,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-34');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-36');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}

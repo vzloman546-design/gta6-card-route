@@ -196,3 +196,17 @@ html:has(#collection-drawer[open]) #collection-toggle{visibility:hidden}
 @media(max-height:390px) and (min-width:640px){
  #collection-drawer .collection-group nav a{min-height:clamp(21px,calc((100dvh - 146px)/5),39px)}
 }
+
+/* Extra accordion header, but only one group is open. */
+@media(max-width:410px) and (max-height:635px){
+ .collection-drawer-head{padding-bottom:5px;margin-bottom:4px}
+ .collection-group summary{min-height:26px}
+ #collection-drawer .collection-group nav{margin-top:3px}
+ #collection-drawer .collection-group nav a{padding-block:1px}
+}
+@media(max-height:405px) and (min-width:590px){
+ .collection-group-stack{gap:4px}
+ .collection-group summary{min-height:24px;padding-block:2px}
+ #collection-drawer .collection-group nav{margin-top:3px}
+ #collection-drawer .collection-group nav a{padding-block:2px}
+}
