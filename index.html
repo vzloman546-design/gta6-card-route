@@ -5,6 +5,29 @@
 .photo{border:0;padding:0;width:100%;height:auto;aspect-ratio:16/9;max-height:245px}.photo img{object-fit:contain}.photo:hover{box-shadow:0 6px 20px #0001}.photo-dialog{position:relative;max-width:min(94vw,1440px);max-height:94dvh;padding:0;border:none;border-radius:20px;overflow:hidden;background:#15171a}.photo-dialog::backdrop{background:#091118d9;backdrop-filter:blur(7px)}.photo-dialog img{max-width:100%;max-height:88dvh;display:block}.close-photo{position:absolute;z-index:1;top:10px;right:10px;width:40px;height:40px;color:#fff;background:#16181ccc;border:1px solid #fff4;border-radius:50%;font-size:24px}.foot details p{margin-top:5px}.foot summary{cursor:pointer}.credit{display:none}/* Dark theme */
 :root{color-scheme:dark;--ink:#f4f4f7;--muted:#a9a9b3;--line:#303037;--blue:#8dc4ff;--surface:#19191d;--bg:#101012}
 .top{background:#151519ef}.eyebrow{color:#8ac2ff}.map,.panel{box-shadow:0 12px 35px #0005}.control-area{background:#19191d}.btn,.query{border-color:#393942;background:#24242b;color:#f5f5f8}.controls .small{color:#c1c1c9}.btn:hover:not(:disabled){background:#373741}.primary{background:#0b69d1;color:#fff;border-color:#0b69d1}.primary:hover:not(:disabled){background:#147bee}.tag{color:#b7d9ff;background:#213750}.hint,.photo{background:#25252d}.photo .bad{color:#c5d6ef;background:#202733}.close-photo{background:#16181ccc}.row{border-bottom-color:#2b2b31}.row.sel{background:#223348}.row b{color:#a6cfff}.zoom button{background:#1b222de8;color:#f2f6ff;border-color:#53627870}.legend{background:#171f2de8;color:#edf4ff}.map svg image{filter:brightness(.87) saturate(.91)}.foot details{font-size:11px}
+/* Desktop viewport layout */
+@media (hover:hover) and (pointer:fine) {
+ html,body{height:100%;margin:0;overflow:hidden}
+ body{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+ .top{position:static}
+ .hero,.foot{width:100%;margin:0 auto}
+ .hero{padding-block:clamp(8px,2.4vh,24px) clamp(8px,2vh,20px)}
+ .layout{width:100%;height:auto;min-height:0;margin:0 auto;overflow:hidden}
+ .map,.panel{min-height:0;height:auto}
+ .panel{max-height:100%}
+ .panel-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+ .list{max-height:none;overflow:visible}
+ .foot{padding-block:6px;max-height:12vh;overflow:auto}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:850px) {
+ .layout .map,.layout .panel{flex:1 1 0;min-height:0;height:auto}
+}
+@media (hover:hover) and (pointer:fine) and (max-height:690px) {
+ .top{height:42px}
+ .hero h1{font-size:clamp(28px,4vw,47px)}
+ .hero .subtitle{margin-top:5px}
+ .photo{max-height:180px}
+}
 </style></head>
 <body>
 <nav class="top" aria-label="Навигация"><div class="logo">Леонида <span>GTA VI</span></div></nav>
