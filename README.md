@@ -96,3 +96,8 @@
 Авторы скриншотов для раздела чтения (по метаданным GTABase): AgMonDie, Alex, Angelo Cáceres, anghelo0525, Antany Meed, Arnaud, ARranger_Z, binarysunset, bkioni, Blake McGuire, chriscord., Conner Shaner, cufaliana, Czeryba, D_Rock, Daniel Bautista, Daniel Pieper, Dewi, Draco, Dreadhead, DUDARINDA _, Eravi, Erick Israel, Flairons, FoulBunnie, from, Gabrielle Oliveira, Garryn Skrine, GoofyAhhFace, Gustavo, Harriett Sykes, HQv2, iluzijx, Ithalo Conde, Ivan, jaifernandes, Junesville, Kaan, Keybobs, kimmobooi, Leah, Lee, lethaus3478, Malina, Marv, Matamor, Matt Bond, Matthew Ziolkowski, Max, MemeHub, Mickael, Miguel Molina, Mike_Mezzane, Mimile, monicaaaa_222, Mrs. Tokyo, Munki__Boi, Nick kempe, Nico Wilke, Noche said, NotMart, Omar Arzoun, Pablo Flores, Paul Jurgensen, Redsito, repaet, RhetoricalGambit, Rogato R, Shane, SiniSTER, SirConfusion, sonofwar777, SuperShop, The Shershah, txniiiibaby, Uncharted, VeteranDice, Vitalij Vypryazhkin, Yabbiebait, ZAIIKXD, Антон Диронов.
 
 Пиктограммы меню: [игровые обозначения на карте GTABase](https://www.gtabase.com/gta-6/map/).
+
+### Значки карты
+
+- Ahol и дублоны: оригинальные текстуры Rockstar Games `blip_ambient_ahol` и `blip_ambient_collectible_doubloons`, [архив GTA VI Explorer](https://six.mics.dev/ui-art) (Xbox Series, 1.0.2.1).
+- Жёлтые ящики и контейнеры SCOOP: условные значки сайта. Отдельные игровые значки для этих разделов не подтверждены.
