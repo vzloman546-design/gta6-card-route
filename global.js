@@ -36,7 +36,7 @@
   function read(slug, fallback=true) {
     let v;
     try {
-      v = JSON.parse(localStorage.getItem(sets[slug].key) || '[]');
+      v = JSON.parse(atlasProgress.read(sets[slug].key) || '[]');
       if(!Array.isArray(v)) v = [];
     } catch { v = fallback ? [...(saved[slug] || [])] : []; }
     const ids = new Set(v.filter(x=>allowed[slug].has(x)));
@@ -215,14 +215,14 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-27');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-28');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
   function markPoint(p) {
     const ids=read(p.slug); ids.add(p.id); saved[p.slug]=ids;
     try{
-      localStorage.setItem(p.set.key,JSON.stringify([...ids]));
+      atlasProgress.change(p.set.key,p.id,true);
       if(memory[p.slug]) memory[p.slug].delete(p.id);
       noSave=false;
     } catch {

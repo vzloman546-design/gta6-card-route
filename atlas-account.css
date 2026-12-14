@@ -1,0 +1,31 @@
+.cloud-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;margin-top:8px;padding:0 10px;border:1px solid #3a4657;border-radius:10px;background:#1a222e;color:#eef3fb;font:600 12px/1 system-ui;cursor:pointer;white-space:nowrap}
+.cloud-trigger:hover,.cloud-action:hover,.cloud-close:hover{background:#293749;border-color:#58708c}
+.cloud-trigger svg{width:15px;height:15px}
+.cloud-trigger:focus-visible,.cloud-dialog :focus-visible{outline:2px solid #8bc4ff;outline-offset:3px}
+.cloud-dialog{box-sizing:border-box;width:min(410px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid #405069;border-radius:19px;padding:0;color:#eaf1f9;background:#181f2b;box-shadow:0 24px 70px #0009;color-scheme:dark;font:14px/1.48 system-ui}
+.cloud-dialog::backdrop{background:#080b13aa}
+.cloud-panel{padding:18px}
+.cloud-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cloud-heading-row h2{color:#f5f8fc;font-size:19px;line-height:1.2;margin:0}
+.cloud-heading-row form{margin:0}
+.cloud-panel p{margin:9px 0 13px;color:#c1cdde}
+.cloud-close{border:1px solid transparent;border-radius:9px;color:#dce7f5;background:transparent;font:23px/1 system-ui;width:34px;height:34px;cursor:pointer}
+.cloud-action{cursor:pointer;min-height:38px;border:1px solid #44546b;border-radius:10px;background:#232f40;color:#eff4fc;font:600 13px/1.25 system-ui;padding:8px 11px}
+.cloud-action.primary,.cloud-signin{background:#285b8f;border-color:#4883bb}
+.cloud-signin:hover,.cloud-action.primary:hover{background:#306da8}
+.cloud-action:disabled{opacity:.55;cursor:wait}
+.cloud-status:not([hidden]){display:block;color:#9ebfe0;margin:6px 0 13px}
+.cloud-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cloud-import{background:#202b3b;border:1px solid #354760;border-radius:11px;padding:9px 11px;margin:0 0 12px}
+.cloud-import p{margin:0 0 8px}
+.cloud-privacy{margin-top:12px;color:#aab8ca;font-size:12px}
+.cloud-privacy summary{cursor:pointer}
+.cloud-privacy p{margin:5px 0 0}
+@media(max-height:650px){.cloud-trigger{margin-top:5px;min-height:27px}}
+.hero>div:first-child,.hero .collection-heading{min-width:0}
+@media(max-width:480px){
+ .hero .progressbox{min-width:78px;flex-shrink:0}
+ .hero .collection-heading h1{font-size:clamp(20px,5.6vw,27px);overflow-wrap:anywhere}
+ .hero .collection-heading{white-space:normal}
+ .cloud-trigger{margin-top:5px}
+}
