@@ -31,6 +31,8 @@
     return {slug,id,x,y,name,area,hint,underwater,photo,set,index,n,sx:(x+9500)/10,sy:(8700-y)/10,
       terms:normalize([name,area,hint,set?.title].join(' '))};
   });
+  const pointKey = p => p.slug+'/'+p.id;
+  const byKey = new Map(points.map(p=>[pointKey(p),p]));
   const saved = Object.create(null), memory = Object.create(null);
   for(const slug of Object.keys(allowed)) saved[slug] = new Set();
   function read(slug, fallback=true) {
@@ -49,6 +51,45 @@
   const defaultView = [-50,-80,1300,1870];
   let viewBox = defaultView.slice(), anchor = null, selected = null, route = [];
   let pending = false, token = 0, workers = null, busyInput = null, show = 100, noSave = false;
+  let plan=null, planKey=null;
+  const PLAN_PREFIX='gta6-atlas-global-route-v1:';
+  const routeKey=()=>PLAN_PREFIX+(atlasProgress.scope?.() || 'guest');
+  function filterSignature(){
+    const water=onlyWater?'water':includeWater?'all':'land';
+    return water+':'+[...excluded].sort().join(',');
+  }
+  function rememberPlan(){
+    if(!plan || pending || planKey===null)return;
+    plan.next=selected?pointKey(selected):null;
+    try{localStorage.setItem(planKey,JSON.stringify(plan));}catch{}
+  }
+  function loadPlan(key,signature){
+    try{
+      const data=JSON.parse(localStorage.getItem(key) || 'null');
+      if(!data || data.filter!==signature || !Array.isArray(data.order) || data.order.length>points.length)return null;
+      if(data.order.some(k=>typeof k!=='string') || new Set(data.order).size!==data.order.length)return null;
+      if(data.next!==null && typeof data.next!=='string')return null;
+      if(data.anchor!==null && typeof data.anchor!=='string')return null;
+      return data;
+    } catch {return null;}
+  }
+  function resumePlan(snapshot,eligible){
+    const valid=new Set(eligible.map(pointKey)), inPlan=new Set(snapshot.order);
+    // Keep visited stops in the saved sequence, so undoing a mark brings the stop back at its old position.
+    snapshot.order=snapshot.order.filter(k=>valid.has(k));
+    for(const p of eligible)if(!found(p) && !inPlan.has(pointKey(p)))snapshot.order.push(pointKey(p));
+    const at=snapshot.next===null?-1:snapshot.order.indexOf(snapshot.next);
+    const ordered=snapshot.order.map(k=>byKey.get(k)).filter(Boolean);
+    route=ordered.filter(p=>!found(p));
+    selected=(at>=0 && ordered.slice(at).find(p=>!found(p))) || route[0] || null;
+    const start=(valid.has(snapshot.anchor) && byKey.get(snapshot.anchor)) || route[0];
+    anchor=start && route.length?[start.x,start.y]:null;
+    if(start)snapshot.anchor=pointKey(start);
+    snapshot.next=selected?pointKey(selected):null;
+    plan=snapshot;
+    pending=false;busyInput=null;
+    paint();
+  }
   const fmt = new Intl.NumberFormat('ru', {minimumFractionDigits:1, maximumFractionDigits:1});
   const svgPoint = svg.createSVGPoint(), loaded = new Map(), requests = new Set();
   window.CARD_TILES ||= {};
@@ -104,7 +145,7 @@
       setView([p.sx-viewBox[2]/2,p.sy-viewBox[3]/2,viewBox[2],viewBox[3]],false);
       tiles();
     }
-    paintPins(); paintDetail(); paintList();
+    rememberPlan(); paintPins(); paintDetail(); paintList();
   }
   function paintPins() {
     const layer = el('pins'), origin = el('start');
@@ -185,9 +226,11 @@
     if(typeof spec === 'string') spec = {url:spec};
     if(!spec || typeof spec !== 'object') return '';
     if(typeof spec.url==='string' && trustedLocal.test(spec.url) && !spec.url.includes('..')) return spec.url;
-    const {pack,group,key,namespace}=spec;
+    const {pack,group,key}=spec;
     const name=typeof pack==='string' && trustedLocal.test(pack) ? (pack.endsWith('.js')?pack:pack+group+'.js') : '';
-    if(!name || name.includes('..') || !['COLLECTION_PHOTOS','CARD_PHOTOS'].includes(namespace) || typeof key!=='string') return '';
+    // The older flamingo packs use their own namespace despite the shared metadata label.
+    const namespace=/^flamingos-photos-[0-9]+\.js$/.test(name)?'FLAMINGO_PHOTOS':spec.namespace;
+    if(!name || name.includes('..') || !['COLLECTION_PHOTOS','CARD_PHOTOS','FLAMINGO_PHOTOS'].includes(namespace) || typeof key!=='string') return '';
     window[namespace] ||= Object.create(null);
     if(!window[namespace][key] && !photoRequests.has(name)){
       photoRequests.set(name,new Promise(resolve=>{
@@ -235,8 +278,13 @@
     window.dispatchEvent(new CustomEvent('atlas-progress-change',{detail:{key:p.set.key}}));
     const at=route.indexOf(p);
     route=route.filter(q=>q!==p);
-    if(at===0) anchor=[p.x,p.y];
+    if(at===0) {
+      anchor=[p.x,p.y];
+      if(plan)plan.anchor=pointKey(p);
+    }
+    if(!route.length)anchor=null;
     selected=route[Math.min(Math.max(0,at),route.length-1)] || null;
+    rememberPlan();
     paint();
   }
   function fallback(msg) {
@@ -255,23 +303,42 @@
   }
   function receive(r) {
     if(!busyInput || r.token!==token || busyInput.msg.token!==r.token) return;
-    const {candidates,msg}=busyInput;
+    const {candidates,msg,signature,startPoint}=busyInput;
     if(!Array.isArray(r.order)||r.order.length!==candidates.length||new Set(r.order).size!==candidates.length||r.order.some(i=>!Number.isInteger(i)||i<0||i>=candidates.length)){
       const recover=fallback(msg); if(r!==recover) {receive(recover);return;}
     }
-    anchor=msg.start; pending=false;busyInput=null;
-    route=r.order.map(i=>candidates[i]).filter(p=>!found(p));
-    selected=route[0]||null;paint();
+    pending=false;busyInput=null;
+    const ordered=r.order.map(i=>candidates[i]);
+    route=ordered.filter(p=>!found(p));
+    anchor=route.length?msg.start:null;
+    selected=route[0]||null;
+    plan={filter:signature,order:ordered.map(pointKey),anchor:pointKey(startPoint),next:null};
+    rememberPlan();paint();
   }
-  function rebuild() {
-    refreshSaved(); const id=++token;
+  function rebuild(force=false) {
+    const key=routeKey(), signature=filterSignature();
+    if(key!==planKey){plan=null;for(const slug of Object.keys(memory)) delete memory[slug];}
+    planKey=key;
+    refreshSaved();
     const eligible=points.filter(p=>!excluded.has(p.slug) && (onlyWater ? p.underwater : includeWater || !p.underwater));
     eligibleCount=eligible.length;
-    const candidates=eligible.filter(p=>!found(p));
-    const from=candidates.length?[candidates[0].x,candidates[0].y]:null;
-    if(!from || !candidates.length){busyInput=null;pending=false;anchor=from;route=[];selected=null;paint();return;}
-    const msg={token:id,points:candidates.map(p=>[p.x,p.y]),start:from};
-    busyInput={msg,candidates};pending=true;anchor=from;route=[];selected=null;show=100;paint();
+    if(!force){
+      const cached=plan?.filter===signature?plan:loadPlan(key,signature);
+      if(cached){++token;resumePlan(cached,eligible);return;}
+      if(pending && busyInput?.key===key && busyInput?.signature===signature)return;
+    }
+    const id=++token;
+    plan=null;
+    if(force)try{localStorage.removeItem(key);}catch{}
+    const candidates=eligible.filter(p=>!found(p)), startPoint=candidates[0];
+    if(!startPoint){
+      plan={filter:signature,order:[],anchor:null,next:null};
+      busyInput=null;pending=false;anchor=null;route=[];selected=null;
+      rememberPlan();paint();return;
+    }
+    const from=[startPoint.x,startPoint.y], msg={token:id,points:candidates.map(p=>[p.x,p.y]),start:from};
+    busyInput={msg,candidates,key,signature,startPoint};
+    pending=true;anchor=from;route=[];selected=null;show=100;paint();
     try {
       if(!workers){
         workers=new Worker('route-worker.js?v=20261214-23');
@@ -319,7 +386,7 @@
     excluded=next;
     try{localStorage.setItem(SECTION_KEY,JSON.stringify([...excluded]));}catch{}
     paintFilterButton();
-    rebuild();
+    rebuild(true);
   });
   filter.addEventListener('click',event=>{
     if(event.target!==filter)return;
@@ -346,13 +413,13 @@
   includeToggle.addEventListener('change',()=>{
     includeWater=includeToggle.checked;
     try{localStorage.setItem(WATER_KEY,includeWater?'1':'0');}catch{}
-    rebuild();
+    rebuild(true);
   });
   onlyToggle.addEventListener('change',()=>{
     onlyWater=onlyToggle.checked;
     try{localStorage.setItem(ONLY_WATER_KEY,onlyWater?'1':'0');}catch{}
     paintWaterToggles();
-    rebuild();
+    rebuild(true);
   });
   el('query').addEventListener('input',()=>{show=100;paintList();});
   el('plus').addEventListener('click',()=>zoom(.75));

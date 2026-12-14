@@ -82,5 +82,5 @@
    if(e.key.startsWith(prefix(uid,rowPrefix)))notify(e.key.slice(prefix(uid,rowPrefix).length));
    else if(e.key.startsWith(prefix(uid,opPrefix))&&e.newValue)onEdit(false);
  });
- window.atlasProgress={read,change,merge,activate,apply,pending,ack,guest,importGuest,subscribe:fn=>{onEdit=fn;}};
+ window.atlasProgress={read,change,merge,activate,apply,pending,ack,guest,importGuest,scope:()=>uid,subscribe:fn=>{onEdit=fn;}};
 })();
