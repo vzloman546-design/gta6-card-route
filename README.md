@@ -57,6 +57,13 @@
 - **Метки несмывателей**: 17 точек, [источник GTABase](https://www.gtabase.com/gta-6/map/?feature=waink-noflusher). Авторы снимков: Alessandro, BlackTulip, Dennie1, Eravi, Liam Masson, Mimile, perun_812, romi, s4ulo, Tarun, Tio Salles, ToToMas.
   Включены 15 пронумерованных меток и два дополнительных места из каталога GTABase.
 
+## Муралы и плейлисты
+
+- **Муралы 1010**: 5 точек. Координаты и снимки: [GTABase](https://www.gtabase.com/gta-6/map/?feature=mural). Авторы снимков: Brittany Witt, Stanislav, vHeadshotDead.
+- **Уникальные плейлисты**: 7 точек. Координаты и снимки: [GTABase](https://www.gtabase.com/gta-6/map/?feature=playlist). Авторы снимков: Conner Shaner, repaet, You_Bloody_Rock.
+  Для плейлистов четыре афиши La Perle обязательны, три плаката The Vault взаимозаменяемы ([PowerPyx](https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/)).
+  Муралы снимаются камерой телефона ([ориентиры и условия зачёта](https://snapmatic.org/missions/1010-murals)).
+
 ## Прогресс
 
 Отметки и выбранная карточка прежней версии сохраняются в том же профиле браузера. Прогресс фламинго хранится отдельно от карточек. Прогресс тестовой версии можно перенести через экспорт и импорт в меню «Инструменты». Для другого браузера или устройства предусмотрены выгрузка JSON и объединение с отметками из файла. Аккаунт не нужен.
