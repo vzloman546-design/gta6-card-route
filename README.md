@@ -24,7 +24,7 @@
 
 Все семь точек по [карте GTABase](https://www.gtabase.com/gta-6/map/?feature=book-swap) и [ориентирам Leonida Field Guide](https://leonidatrails.com/book-swaps). Маршрут 20,4 км по прямой без возврата. Прогресс хранится отдельно. Авторы фото по метаданным GTABase: Anna Lee, Conner Shaner, Dawid Porwoł, s4ulo, The Shershah.
 
-Меню маршрутов открывается кнопкой «Коллекции» в левом верхнем углу.
+Меню маршрутов открывается язычком «Меню» у левого края экрана.
 
 ## Прогресс
 
