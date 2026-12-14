@@ -215,7 +215,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-28');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-30');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
@@ -327,7 +327,7 @@
     if(group)select(points[Number(group.dataset.routeIndex)]);
   });
   svg.addEventListener('pointerdown',e=>{
-    if(e.button!==0 && e.pointerType!=='touch')return;
+    if(e.pointerType==='touch'||e.button!==0)return;
     camera.cancel();
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
   });
@@ -344,6 +344,9 @@
     drag=null;
   }
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  window.atlasTouch({map:svg,read:()=>viewBox,frame:v=>setView(v,false),
+    settle:()=>{tiles();paintPins();},cancel:()=>camera.cancel(),limits:()=>[44,4000]});
+
   window.addEventListener('resize',()=>{camera.cancel();tiles();paintPins();});
   setView(defaultView.slice());
   rebuild();
