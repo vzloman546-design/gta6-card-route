@@ -63,6 +63,20 @@ $('photo-dialog').onclick=e=>{if(e.target===$('photo-dialog'))$('photo-dialog').
 let done=new Set(), rev=false, p=raw.data.slice(), cuts=raw.cuts.slice(), chosen=0, vb=[0,0,1200,1700], suppress=false, renderedDetail='';
 try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>raw.data.some(x=>x.id===i)))}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify([...done]))}catch{}};
+const resumeKey=key+'-selected';
+function rememberSelection(){
+ try{localStorage.setItem(resumeKey,p[chosen].id)}catch{}
+}
+function resumeIndex(){
+ let saved=null;
+ try{saved=localStorage.getItem(resumeKey)}catch{}
+ const last=p.findIndex(card=>card.id===saved), start=Math.max(0,last);
+ for(let offset=0;offset<p.length;offset++){
+  const i=(start+offset)%p.length;
+  if(!done.has(p[i].id))return i;
+ }
+ return start;
+}
 function bands(){}
 function lim(){return [0,p.length]}
 function box(v){
@@ -95,7 +109,7 @@ function focusPin(i){
  const [x,y]=pt(p[i]);box([x-42,y-39,84,78]);
 }
 function set(i,focus=true){
- chosen=i;const [a,b]=lim();
+ chosen=i;rememberSelection();
  if(focus)focusPin(i);
  render();
 }
@@ -157,5 +171,13 @@ let drag=null;
 map.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};suppress=false});
 map.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const d=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);if(!suppress&&d<4)return;suppress=true;map.setPointerCapture(e.pointerId);const q=coord(drag.x,drag.y),r=coord(e.clientX,e.clientY);box([vb[0]+q[0]-r[0],vb[1]+q[1]-r[1],vb[2],vb[3]]);drag.x=e.clientX;drag.y=e.clientY});
 for(const k of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(k,()=>{drag=null;setTimeout(()=>suppress=false,0)});
-bands();view();render();
+bands();
+chosen=resumeIndex();
+rememberSelection();
+if(chosen>0)focusPin(chosen);else view();
+render();
+const list=$('list'), selectedRow=list.querySelector('.row.sel');
+if(selectedRow&&list.scrollHeight>list.clientHeight){
+ list.scrollTop+=selectedRow.getBoundingClientRect().top-list.getBoundingClientRect().top;
+}
 </script></body></html>
