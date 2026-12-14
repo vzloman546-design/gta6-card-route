@@ -12,7 +12,9 @@
  let changedScope=0;
  const preCallback=new URL(location.href);
  const oauthError=preCallback.searchParams.has('error')||new URLSearchParams(preCallback.hash.slice(1)).has('error');
- function note(text){status.hidden=!text;status.textContent=text;}
+ function note(text,tone='neutral'){
+   status.hidden=!text;status.textContent=text;status.dataset.tone=tone;
+ }
  function open(){
    if(!dialog.open)dialog.showModal();
  }
@@ -25,9 +27,13 @@
    try{localStorage.setItem('gta6-atlas-import-offered-v1:'+uid,'1');}catch{}
  }
  function paintImport(offer=false){
-   const count=uid?store.guest().length:0;
+   const present=new Map();
+   const count=uid && loaded ? store.guest().filter(([collection,point])=>{
+     if(!present.has(collection))present.set(collection,new Set(JSON.parse(store.read(collection)||'[]')));
+     return !present.get(collection).has(point);
+   }).length : 0;
    imports.hidden=!count || !loaded;
-   $('cloud-import-copy').textContent=count?'В этом браузере есть локальные отметки ('+count+'). Можно добавить их к аккаунту, не удаляя прежние.':'';
+   $('cloud-import-copy').textContent=count?String(count):'';
    $('cloud-later').hidden=!(count && offer && !dismissed());
    if(count && loaded && offer && !dismissed())open();
  }
@@ -39,7 +45,7 @@
  };
  function disconnectedNote(){
    const n=uid?store.pending(uid).length:0;
-   note(inMemory?'Браузер не смог записать часть данных на диск. Не закрывай вкладку до синхронизации.':n?'Нет связи с облаком. '+n+' изм. ожидают синхронизации.':'Не удалось обновить облачный прогресс. Попробую ещё раз.');
+   note(inMemory?'Не закрывай вкладку: часть отметок ещё не сохранена.':n?'Нет связи с облаком. Отметки сохранены в браузере.':'Облако недоступно. Повторим синхронизацию.', 'warn');
  }
  async function sync() {
    if(running||!uid||!navigator.onLine||Date.now()<waitUntil)return;
@@ -70,7 +76,8 @@
      const first=!loaded;
      store.apply(subject,rows);
      loaded=true;paintImport(first);
-     note(store.pending(subject).length?'Сохраняю отметки…':'Прогресс синхронизирован');
+     const hasPending=store.pending(subject).length>0;
+     note(hasPending?'Сохраняю отметки…':'Прогресс синхронизирован',hasPending?'neutral':'ok');
    }catch{
      waitUntil=Date.now()+10000;
      if(uid===subject)disconnectedNote();
@@ -87,8 +94,15 @@
    uid=next;changedScope++;loaded=false;waitUntil=0;inMemory=false;
    store.activate(next);
    trigger.querySelector('span').textContent=next?'Аккаунт':'Войти';
-   login.textContent=next?'Выйти из аккаунта':'Войти через Google';
-   $('cloud-copy').textContent=next?'Новые отметки сохраняются в аккаунте и появляются на других устройствах.':'Войди через Google, чтобы те же отметки были на компьютере и телефоне. Без входа карта сохраняет их в этом браузере.';
+   dialog.dataset.state=next?'account':'guest';
+   $('cloud-heading').textContent=next?'Аккаунт':'Вход в аккаунт';
+   $('cloud-login-label').textContent=next?'Выйти':'Войти через Google';
+   login.querySelector('.cloud-google').hidden=Boolean(next);
+   $('cloud-logout-icon').hidden=!next;
+   $('cloud-copy').hidden=Boolean(next);
+   $('cloud-provider').hidden=!next;
+   $('cloud-provider-id').textContent=next && typeof s.user.email==='string' ? s.user.email : '';
+   $('cloud-provider-id').hidden=!$('cloud-provider-id').textContent;
    paintImport();
    note(next?'Подключаю облачный прогресс…':'');
    requestSync();
@@ -105,13 +119,13 @@
        const result=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:callback.href}});
        if(result.error)throw result.error;
      }
-   }catch{note('Не удалось выполнить вход или выход. Попробуй ещё раз.');}
+   }catch{note(uid?'Не удалось выйти. Попробуй снова.':'Не удалось войти через Google. Попробуй снова.','warn');}
    finally{login.disabled=false;}
  };
  let authObserved=false;
  db.auth.onAuthStateChange((_event,s)=>{authObserved=true;setTimeout(()=>session(s),0);});
  db.auth.getSession().then(({data,error})=>{
-   if(error||oauthError){note('Google-вход не завершён. Обычная карта работает без входа.');if(oauthError)open();}
+   if(error||oauthError){note('Вход через Google не завершён.','warn');if(oauthError)open();}
    else if(!authObserved)session(data.session);
  });
  addEventListener('online',()=>{waitUntil=0;requestSync();});

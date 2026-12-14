@@ -1,31 +1,53 @@
+/* A compact two-state account dialog matching the atlas controls. */
 .cloud-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;margin-top:8px;padding:0 10px;border:1px solid #3a4657;border-radius:10px;background:#1a222e;color:#eef3fb;font:600 12px/1 system-ui;cursor:pointer;white-space:nowrap}
-.cloud-trigger:hover,.cloud-action:hover,.cloud-close:hover{background:#293749;border-color:#58708c}
+.cloud-trigger:hover{background:#293749;border-color:#58708c}
 .cloud-trigger svg{width:15px;height:15px}
-.cloud-trigger:focus-visible,.cloud-dialog :focus-visible{outline:2px solid #8bc4ff;outline-offset:3px}
-.cloud-dialog{box-sizing:border-box;width:min(410px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;border:1px solid #405069;border-radius:19px;padding:0;color:#eaf1f9;background:#181f2b;box-shadow:0 24px 70px #0009;color-scheme:dark;font:14px/1.48 system-ui}
-.cloud-dialog::backdrop{background:#080b13aa}
-.cloud-panel{padding:18px}
-.cloud-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cloud-heading-row h2{color:#f5f8fc;font-size:19px;line-height:1.2;margin:0}
-.cloud-heading-row form{margin:0}
-.cloud-panel p{margin:9px 0 13px;color:#c1cdde}
-.cloud-close{border:1px solid transparent;border-radius:9px;color:#dce7f5;background:transparent;font:23px/1 system-ui;width:34px;height:34px;cursor:pointer}
-.cloud-action{cursor:pointer;min-height:38px;border:1px solid #44546b;border-radius:10px;background:#232f40;color:#eff4fc;font:600 13px/1.25 system-ui;padding:8px 11px}
-.cloud-action.primary,.cloud-signin{background:#285b8f;border-color:#4883bb}
-.cloud-signin:hover,.cloud-action.primary:hover{background:#306da8}
-.cloud-action:disabled{opacity:.55;cursor:wait}
-.cloud-status:not([hidden]){display:block;color:#9ebfe0;margin:6px 0 13px}
+.cloud-trigger:focus-visible,.cloud-dialog :focus-visible{outline:2px solid #81baf2;outline-offset:3px}
+.cloud-dialog{box-sizing:border-box;width:min(392px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #364354;border-radius:18px;padding:0;color:#eff3f9;background:#171e29;box-shadow:0 18px 58px #0008;color-scheme:dark;font:14px/1.45 system-ui}
+.cloud-dialog::backdrop{background:#090d15b3}
+.cloud-dialog [hidden]{display:none!important}
+.cloud-panel{padding:21px 22px 18px}
+.cloud-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.cloud-heading-row h2{color:#f4f7fb;font-size:21px;letter-spacing:-.3px;line-height:1.2;margin:0;font-weight:670}
+.cloud-heading-row form{margin:0;display:flex}
+.cloud-close{display:grid;place-items:center;border:1px solid transparent;border-radius:8px;color:#aab8ca;background:transparent;width:32px;height:32px;cursor:pointer}
+.cloud-close:hover{color:#fff;background:#232f3f}
+.cloud-close svg{width:16px;height:16px}
+.cloud-lead{margin:8px 0 18px;color:#bcc8d8;line-height:1.5}
+.cloud-provider{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:11px;background:#1d2735;border:1px solid #344256;border-radius:12px;padding:11px 12px;margin:12px 0 0}
+.cloud-provider-mark{display:grid;place-items:center;width:38px;height:38px;background:#131314;border:1px solid #414957;border-radius:9px}
+.cloud-provider-mark img,.cloud-google{display:block;width:20px;height:20px}
+.cloud-provider-text{min-width:0}
+.cloud-provider-title,.cloud-provider-id{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cloud-provider-title{color:#eef2f8;font-weight:650;font-size:13px}
+.cloud-provider-id{margin-top:2px;color:#aebdd0;font-size:13px}
+.cloud-status:not([hidden]){display:flex;gap:8px;align-items:flex-start;color:#bdcce0;margin:13px 0;font-size:13px;min-height:18px}
+.cloud-status::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:#7c94b0;margin-top:6px}
+.cloud-status[data-tone=ok]::before{background:#65d5a5}
+.cloud-status[data-tone=warn]::before{background:#edb777}
+.cloud-import{background:#1b2634;border:1px solid #34465c;border-radius:11px;padding:11px 12px;margin:12px 0}
+.cloud-import-head{display:flex;align-items:baseline;justify-content:space-between;gap:9px;margin:0 0 9px}
+.cloud-import-head span{white-space:nowrap;font-variant-numeric:tabular-nums;color:#afc7e0}
 .cloud-actions{display:flex;flex-wrap:wrap;gap:6px}
-.cloud-import{background:#202b3b;border:1px solid #354760;border-radius:11px;padding:9px 11px;margin:0 0 12px}
-.cloud-import p{margin:0 0 8px}
-.cloud-privacy{margin-top:12px;color:#aab8ca;font-size:12px}
-.cloud-privacy summary{cursor:pointer}
-.cloud-privacy p{margin:5px 0 0}
-@media(max-height:650px){.cloud-trigger{margin-top:5px;min-height:27px}}
+.cloud-action{cursor:pointer;min-height:36px;border:1px solid #455872;border-radius:9px;background:#27384b;color:#eff4fc;font:600 13px/1.25 system-ui;padding:7px 10px}
+.cloud-action:hover{background:#314962}
+.cloud-secondary{background:transparent;border-color:transparent;color:#becbdd}
+.cloud-action:disabled{opacity:.55;cursor:wait}
+#cloud-login{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;min-height:42px;width:100%;margin:0;padding:0 12px;border-radius:9px;font:500 14px/1.2 Roboto,Arial,sans-serif}
+.cloud-dialog[data-state=guest] #cloud-login{background:#131314;border-color:#8e918f;color:#e3e3e3}
+.cloud-dialog[data-state=guest] #cloud-login:hover{background:#252526}
+.cloud-dialog[data-state=account] #cloud-login{margin-top:14px;min-height:36px;justify-content:flex-start;background:transparent;border-color:#344256;color:#cbd6e6;font:600 13px/1 system-ui}
+.cloud-dialog[data-state=account] #cloud-login:hover{background:#232e3e}
+.cloud-logout{width:16px;height:16px;flex-shrink:0}
+.cloud-privacy{margin-top:13px;color:#aebbd0;font-size:12px}
+.cloud-privacy summary{cursor:pointer;width:max-content;max-width:100%}
+.cloud-privacy p{margin:6px 0 0}
 .hero>div:first-child,.hero .collection-heading{min-width:0}
+@media(max-height:650px){.cloud-trigger{margin-top:5px;min-height:27px}}
 @media(max-width:480px){
  .hero .progressbox{min-width:78px;flex-shrink:0}
  .hero .collection-heading h1{font-size:clamp(20px,5.6vw,27px);overflow-wrap:anywhere}
  .hero .collection-heading{white-space:normal}
  .cloud-trigger{margin-top:5px}
+ .cloud-panel{padding:17px}
 }
