@@ -93,13 +93,12 @@
     svgPoint.x=x;svgPoint.y=y;
     const q=svgPoint.matrixTransform(m.inverse());return [q.x,q.y];
   }
-  function zoom(f, about) {
-    const [x,y,w,h]=viewBox;
-    if(w*f<44 || w*f>4000) return;
-    const [cx,cy]=about || [x+w/2,y+h/2];
-    setView([cx+(x-cx)*f,cy+(y-cy)*f,w*f,h*f]);
-  }
+  const camera=window.atlasCamera({
+    read:()=>viewBox, frame:v=>setView(v,false), settle:()=>{tiles();paintPins();}
+  });
+  function zoom(f,about) {camera.zoom(f,about,44,4000);}
   function select(p, focus=false) {
+    camera.cancel();
     selected = p;
     if(focus && p && (p.sx<viewBox[0] || p.sy<viewBox[1] || p.sx>viewBox[0]+viewBox[2] || p.sy>viewBox[1]+viewBox[3])) {
       setView([p.sx-viewBox[2]/2,p.sy-viewBox[3]/2,viewBox[2],viewBox[3]],false);
@@ -112,23 +111,22 @@
     layer.replaceChildren(); origin.replaceChildren();
     const scale=svg.getScreenCTM(), px=scale && scale.a ? 1/Math.abs(scale.a) : 1;
     const size = (viewBox[2]>950 ? 10 : viewBox[2]>450 ? 14 : 19)*px;
-    const [x,y,w,h]=viewBox, frag=document.createDocumentFragment(), hits=[];
+    const frag=document.createDocumentFragment();
+    const visible=window.atlasPinBudget(viewBox,px,route.length,size/px);
     function pin(p, active=false) {
-      if(p.sx<x-2*size || p.sy<y-2*size || p.sx>x+w+2*size || p.sy>y+h+2*size) return;
+      if(!visible(p.sx,p.sy,active))return;
       const n = active ? Math.max(size,22*px) : size;
       const group = graphic('g',{'data-route-index':p.index},frag);
       if(active) graphic('circle',{cx:p.sx,cy:p.sy,r:n*.62,fill:'#131b25',stroke:'#ffb55d','stroke-width':px*1.65,'pointer-events':'none'},group);
       if(icons[p.slug]) graphic('use',{href:icons[p.slug],x:p.sx-n/2,y:p.sy-n/2,width:n,height:n,'pointer-events':'none'},group);
       else graphic('circle',{cx:p.sx,cy:p.sy,r:n*.28,fill:'#f1ba6d','pointer-events':'none'},group);
       const touch=Math.max(n,16*px);
-      const hit=graphic('rect',{x:p.sx-touch/2,y:p.sy-touch/2,width:touch,height:touch,fill:'transparent','pointer-events':'all'},group);
-      hits.push([hit,p]);
+      graphic('rect',{x:p.sx-touch/2,y:p.sy-touch/2,width:touch,height:touch,fill:'transparent','pointer-events':'all',cursor:'pointer'},group);
       graphic('title',{},group).textContent=p.name+' · '+p.set.title;
     }
     for(const p of route) if(p!==selected) pin(p);
     if(selected && route.includes(selected)) pin(selected,true);
     layer.append(frag);
-    for(const [hit,p] of hits) hit.addEventListener('click',e=>{if(performance.now()<noClickUntil)return; e.stopPropagation(); select(p);});
     if(anchor) {
       const sx=(anchor[0]+9500)/10,sy=(8700-anchor[1])/10;
       graphic('circle',{cx:sx,cy:sy,r:7*px,fill:'#152126',stroke:'#71e2ce','stroke-width':2*px,'pointer-events':'none'},origin);
@@ -217,7 +215,7 @@
     const mark=button('Отметить',()=>markPoint(p),'btn primary');mark.disabled=pos<0;
     actions.append(prev,next,mark);
     const link=html('a','Открыть в разделе ↗');link.className='btn';
-    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-25');link.href=u.href;
+    const u=new URL(p.set.page,location.href);u.searchParams.set(p.set.param,p.n);u.searchParams.set('menu','20261214-27');link.href=u.href;
     actions.append(link);pane.append(actions);
   }
   function paint() {paintPath();paintPins();paintDetail();paintList();paintStatus();}
@@ -308,7 +306,7 @@
   el('query').addEventListener('input',()=>{show=100;paintList();});
   el('plus').addEventListener('click',()=>zoom(.75));
   el('minus').addEventListener('click',()=>zoom(1/.75));
-  el('overview').addEventListener('click',()=>setView(defaultView.slice()));
+  el('overview').addEventListener('click',()=>camera.to(defaultView.slice()));
   window.addEventListener('storage',e=>{
     if(e.key===WATER_KEY || e.key===ONLY_WATER_KEY || e.key===null) {
       loadWaterPrefs();
@@ -323,8 +321,14 @@
   svg.style.touchAction='none';
   svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.18:.85,fromScreen(e.clientX,e.clientY));},{passive:false});
   let drag=null,noClickUntil=0;
+  el('pins').addEventListener('click',e=>{
+    if(performance.now()<noClickUntil)return;
+    const group=e.target.closest('[data-route-index]');
+    if(group)select(points[Number(group.dataset.routeIndex)]);
+  });
   svg.addEventListener('pointerdown',e=>{
     if(e.button!==0 && e.pointerType!=='touch')return;
+    camera.cancel();
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
   });
   svg.addEventListener('pointermove',e=>{
@@ -340,7 +344,7 @@
     drag=null;
   }
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
-  window.addEventListener('resize',()=>{tiles();paintPins();});
+  window.addEventListener('resize',()=>{camera.cancel();tiles();paintPins();});
   setView(defaultView.slice());
   rebuild();
 })();
