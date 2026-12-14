@@ -1,6 +1,6 @@
 # Атлас коллекционных предметов GTA VI
 
-[Карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Метеориты](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Комиксы, журналы и книги](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункт книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html)
+[Коллекционные карточки](https://vzloman546-design.github.io/gta6-card-route/) · [Кокаиновые фламинго](https://vzloman546-design.github.io/gta6-card-route/flamingos.html) · [Осколки метеоритов](https://vzloman546-design.github.io/gta6-card-route/meteors.html) · [Дорогие часы](https://vzloman546-design.github.io/gta6-card-route/watches.html) · [Журналы, книги и комиксы](https://vzloman546-design.github.io/gta6-card-route/reading.html) · [Журналы стиля](https://vzloman546-design.github.io/gta6-card-route/style-magazines.html) · [Пункт книгообмена](https://vzloman546-design.github.io/gta6-card-route/book-swaps.html)
 
 Интерактивный маршрут по 480 карточкам в прежнем порядке. Можно искать по номеру (например, #14), названию, району и набору, фильтровать наборы, перейти к следующей несобранной карточке и отправить ссылку на выбранную. Линия на карте не заменяет навигатор игры: отрезки рассчитаны по прямой. Маршрут и фотографии сохранены.
 

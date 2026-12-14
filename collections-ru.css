@@ -1,0 +1,31 @@
+/* The route switch is part of the header, never a layer over a map marker. */
+.collections{display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:3px;margin:0 0 10px;border:1px solid var(--line,#303037);border-radius:13px;background:var(--surface,#19191d);vertical-align:top}
+.collections>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:4px 11px;color:var(--muted,#a9a9b3);border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;touch-action:manipulation}
+.collections>a:focus-visible{outline:2px solid var(--blue,#8dc4ff);outline-offset:1px;z-index:1}
+.collections>a[aria-current="page"]{background:#263545;color:#deedff;border-color:#3a526a}
+.collections>a svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.collections>a:not([aria-current]):hover{background:#292930;color:var(--ink,#f4f4f7);text-decoration:none}}
+@media(pointer:coarse){.collections>a{min-height:40px}}
+@media(max-width:550px){.hero:has(.collections){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:10px;row-gap:0}.hero:has(.collections)>div:first-child{display:contents}.hero:has(.collections) .collections{grid-column:1/-1;justify-self:start;margin-bottom:10px}.hero:has(.collections) h1{grid-column:1/-1;overflow-wrap:anywhere}.hero:has(.collections) .route-caption{grid-column:1;margin-top:8px}.hero:has(.collections) .progressbox{grid-column:2;grid-row:3;align-self:end}}
+
+/* Four real links keep collections shareable and keyboard-accessible. */
+.collections{display:inline-flex;flex-wrap:wrap}
+@media(max-width:550px){.hero:has(.collections) .collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%}.collections>a{min-width:0;justify-content:flex-start;padding-inline:10px}.hero:has(.collections)>h1{min-width:0}}
+
+@media(max-width:550px){.hero:has(.collections) .collections{grid-template-columns:repeat(3,max-content)}.collections>a{font-size:12px;padding-inline:7px;gap:4px}.collections>a svg{width:14px;height:14px}}
+
+@media (max-width:380px){.collections>a{font-size:11px;padding-inline:5px;gap:3px}.collections>a svg{width:12px;height:12px}}
+
+.collections>a img{width:18px;height:18px;object-fit:contain;flex:0 0 18px}
+.collections>a span{min-width:0}
+.collections>a[data-collection="reading"]{white-space:normal}
+@media (max-width:640px){
+ .hero:has(.collections) .collections{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,360px)}
+ .collections>a{font-size:12px;line-height:1.15;min-height:34px;padding-inline:8px;gap:6px;white-space:normal}
+ .collections>a img{width:16px;height:16px;flex-basis:16px}
+}
+@media (max-width:380px){.collections>a{font-size:11.5px;padding-inline:6px;gap:5px}}
+
+.collections>a{white-space:normal;line-height:1.15;text-wrap:pretty}
+.collections>a span{overflow-wrap:normal}
+@media(min-width:1250px){.collections>a{padding-inline:9px}}
